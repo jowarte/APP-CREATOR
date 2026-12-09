@@ -7,6 +7,7 @@ yarn-error.log*
 Thumbs.db
 tools/
 data/db.json
+data/pixel_lock.json
 public/uploads/videos/*.mp4
 public/uploads/videos/*.part*
 public/uploads/temp_chunks/

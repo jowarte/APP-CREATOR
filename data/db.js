@@ -4,6 +4,102 @@ const path = require('path');
 const DATA_DIR = process.env.DATA_DIR || __dirname;
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 const SEED_FILE = path.join(__dirname, 'db.seed.json');
+const PIXEL_LOCK_FILE = path.join(DATA_DIR, 'pixel_lock.json');
+const PIXEL_KEYS = ['facebookPixelId', 'quizFacebookPixelId', 'metaAccessToken', 'facebookApiToken', 'metaTestEventCode', 'googleAnalyticsId', 'tiktokPixelId', 'salesCheckoutEvent', 'quizCtaEvent', 'quizCaptureEvent', 'customHead', 'customBody'];
+
+function mergeNonEmptyPixels(target = {}, source = {}) {
+  const out = { ...target };
+  for (const k of PIXEL_KEYS) {
+    if (source[k] !== undefined && source[k] !== null && String(source[k]).trim() !== '') {
+      out[k] = source[k];
+    }
+  }
+  return out;
+}
+
+function savePixelLock(data) {
+  try {
+    if (!data || typeof data !== 'object') return;
+    let lock = { global: {}, pages: {}, quizzes: {} };
+    if (fs.existsSync(PIXEL_LOCK_FILE)) {
+      try { lock = JSON.parse(fs.readFileSync(PIXEL_LOCK_FILE, 'utf8')) || lock; } catch (e) {}
+    }
+    lock.global = mergeNonEmptyPixels(lock.global || {}, data.pixels || {});
+    lock.pages = lock.pages || {};
+    if (Array.isArray(data.pages)) {
+      for (const p of data.pages) {
+        if (p && p.id && p.pixels) {
+          lock.pages[p.id] = mergeNonEmptyPixels(lock.pages[p.id] || {}, p.pixels);
+        }
+      }
+    }
+    lock.quizzes = lock.quizzes || {};
+    if (Array.isArray(data.quizzes)) {
+      for (const q of data.quizzes) {
+        if (q && q.id) {
+          lock.quizzes[q.id] = mergeNonEmptyPixels(lock.quizzes[q.id] || {}, q);
+        }
+      }
+    }
+    lock.updatedAt = new Date().toISOString();
+    fs.writeFileSync(PIXEL_LOCK_FILE, JSON.stringify(lock, null, 2), 'utf8');
+  } catch (e) { console.warn('[db] Aviso ao salvar trava de pixel:', e.message); }
+}
+
+function applyPixelLock(data) {
+  try {
+    if (!data || typeof data !== 'object') return false;
+    let lock = { global: {}, pages: {}, quizzes: {} };
+    if (fs.existsSync(PIXEL_LOCK_FILE)) {
+      try { lock = JSON.parse(fs.readFileSync(PIXEL_LOCK_FILE, 'utf8')) || lock; } catch (e) {}
+    }
+    const envPixels = {
+      facebookPixelId: process.env.META_PIXEL_ID || process.env.FACEBOOK_PIXEL_ID || '',
+      metaAccessToken: process.env.META_ACCESS_TOKEN || '',
+      facebookApiToken: process.env.META_ACCESS_TOKEN || '',
+      googleAnalyticsId: process.env.GOOGLE_ANALYTICS_ID || '',
+      tiktokPixelId: process.env.TIKTOK_PIXEL_ID || ''
+    };
+
+    let changed = false;
+    const fillMissing = (target, fallback) => {
+      if (!target || !fallback) return;
+      for (const k of PIXEL_KEYS) {
+        const curEmpty = target[k] === undefined || target[k] === null || String(target[k]).trim() === '';
+        const fbVal = fallback[k];
+        if (curEmpty && fbVal !== undefined && fbVal !== null && String(fbVal).trim() !== '') {
+          target[k] = fbVal;
+          changed = true;
+        }
+      }
+    };
+
+    if (!data.pixels) data.pixels = {};
+    fillMissing(data.pixels, lock.global);
+    fillMissing(data.pixels, envPixels);
+
+    if (Array.isArray(data.pages)) {
+      for (const p of data.pages) {
+        if (!p || !p.id) continue;
+        if (!p.pixels) p.pixels = {};
+        if (lock.pages && lock.pages[p.id]) fillMissing(p.pixels, lock.pages[p.id]);
+        if (p.isHome) fillMissing(p.pixels, envPixels);
+      }
+    }
+    if (Array.isArray(data.quizzes)) {
+      for (const q of data.quizzes) {
+        if (q && q.id && lock.quizzes && lock.quizzes[q.id]) {
+          fillMissing(q, lock.quizzes[q.id]);
+        }
+      }
+    }
+    if (changed) console.log('[db] Trava de Pixel/Token aplicada: credenciais restauradas apos deploy.');
+    return changed;
+  } catch (e) {
+    console.warn('[db] Aviso ao aplicar trava de pixel:', e.message);
+    return false;
+  }
+}
 try {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
   // Primeira execucao em volume persistente: copia o banco inicial
@@ -348,6 +444,11 @@ async function initCloudSync() {
     const remoteDb = await getCloudFile('state/db.json');
     if (remoteDb && remoteDb.content) {
       cache = JSON.parse(remoteDb.content);
+      const lockRestored = applyPixelLock(cache);
+      if (lockRestored) {
+        await putCloudFile('state/db.json', JSON.stringify(cache, null, 2), 'sync: restore locked pixels');
+      }
+      savePixelLock(cache);
       try {
         fs.writeFileSync(DB_FILE, JSON.stringify(cache, null, 2), 'utf8');
       } catch (e) {}
@@ -539,9 +640,16 @@ async function init() {
           console.warn('[db] Aviso na migracao da pagina:', migErr.message);
         }
       }
+      if (applyPixelLock(cache)) needsPgUpdate = true;
+      savePixelLock(cache);
       if (needsPgUpdate) {
         await pool.query('UPDATE app_state SET data = $1, updated_at = NOW() WHERE id = 1', [JSON.stringify(cache)]);
       }
+      const lockRestored = applyPixelLock(cache);
+      if (lockRestored) {
+        await putCloudFile('state/db.json', JSON.stringify(cache, null, 2), 'sync: restore locked pixels');
+      }
+      savePixelLock(cache);
       try {
         fs.writeFileSync(DB_FILE, JSON.stringify(cache, null, 2), 'utf8');
       } catch (e) {}
@@ -787,6 +895,9 @@ function readDb() {
       writeDb(parsed);
     }
 
+    if (applyPixelLock(parsed)) {
+      writeDb(parsed);
+    }
     return { ...defaultData, ...parsed };
   } catch (err) {
     console.error('Error reading db.json:', err);
@@ -796,6 +907,7 @@ function readDb() {
 
 function writeDb(data) {
   try {
+    savePixelLock(data);
     cache = clone(data);
     if (pool) {
       persistToPg(cache);
