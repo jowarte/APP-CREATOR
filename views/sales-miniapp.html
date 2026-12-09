@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monte Seu Primeiro App em 5 Minutos | Mini App 2027</title>
+  <meta name="description" content="Monte sua primeira loja no link da bio em 5 minutos, sem saber programar. Vitrine, WhatsApp e Pix. Comece hoje por R$ 19,90.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root { --bg:#07110d; --card:#0d1b15; --line:rgba(255,255,255,.09); --neon:#2dff8a; --muted:#9db3a8; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:#fff; font-family:'Inter',system-ui,sans-serif; }
+    .font-display { font-family:'Outfit',sans-serif; letter-spacing:-.02em; }
+    .neon { color:var(--neon); }
+    .glow { box-shadow:0 0 40px rgba(45,255,138,.35); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:24px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; background:var(--neon); color:#04120a; font-family:'Outfit',sans-serif; font-weight:900; border-radius:18px; padding:1.1rem 2rem; box-shadow:0 10px 40px rgba(45,255,138,.35); transition:.2s; text-align:center; }
+    .btn:hover { transform:translateY(-2px) scale(1.02); filter:brightness(1.08); }
+    .pulse { animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 10px 40px rgba(45,255,138,.35)} 50%{box-shadow:0 10px 60px rgba(45,255,138,.7)} }
+    .float { animation:float 5s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .bg-grid { background-image:radial-gradient(circle at 50% 0%, rgba(45,255,138,.18), transparent 55%), radial-gradient(circle at 90% 40%, rgba(45,255,138,.07), transparent 40%); }
+    details summary { cursor:pointer; list-style:none; }
+    details summary::-webkit-details-marker { display:none; }
+    details[open] .chev { transform:rotate(180deg); }
+    .reveal { opacity:0; transform:translateY(24px); transition:.7s; }
+    .reveal.in { opacity:1; transform:none; }
+  </style>
+</head>
+<body class="overflow-x-clip">
+
+<!-- Barra topo -->
+<div class="bg-[var(--neon)] text-[#04120a] text-center text-xs sm:text-sm font-extrabold py-2 px-3 tracking-wide">
+  🚀 2027 É O ANO DO MINI APP • COMECE HOJE POR APENAS R$ 19,90
+</div>
+
+<!-- HERO -->
+<header class="bg-grid">
+  <div class="max-w-6xl mx-auto px-5 pt-12 pb-16 grid lg:grid-cols-2 gap-10 items-center">
+    <div class="text-center lg:text-left">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-[var(--neon)]/40 neon bg-[var(--neon)]/10">Nova tendência 2027</span>
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] mt-5">
+        Monte Seu <span class="neon">Primeiro App</span> em 5 Minutos e Descubra Como Lucrar com Essa Nova Tendência
+      </h1>
+      <p class="text-lg text-[var(--muted)] mt-5 max-w-xl mx-auto lg:mx-0">
+        Uma loja no link da bio com <b class="text-white">vitrine, WhatsApp e Pix</b>. Sem saber programar. Você monta hoje, vê funcionando e aprende a criar do zero depois.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+        <a href="#oferta" data-cta class="btn pulse text-lg">QUERO MONTAR MEU APP <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 justify-center lg:justify-start text-sm text-[var(--muted)]">
+        <span><i class="fa-solid fa-check neon"></i> Sem programar</span>
+        <span><i class="fa-solid fa-check neon"></i> Pronto em 5 min</span>
+        <span><i class="fa-solid fa-check neon"></i> Vídeo passo a passo</span>
+      </div>
+    </div>
+
+    <!-- Ilustração: celular com loja -->
+    <div class="relative flex justify-center">
+      <div class="absolute w-72 h-72 rounded-full bg-[var(--neon)]/20 blur-3xl top-10"></div>
+      <div class="float relative w-[270px] rounded-[42px] border-[6px] border-[#1d2f27] bg-[#0a1510] p-3 glow">
+        <div class="mx-auto w-24 h-5 bg-[#1d2f27] rounded-b-2xl -mt-3 mb-3"></div>
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[var(--neon)] to-emerald-600 mx-auto flex items-center justify-center text-2xl text-[#04120a]"><i class="fa-solid fa-store"></i></div>
+          <p class="font-display font-extrabold mt-2">Loja da Maria</p>
+          <p class="text-[11px] text-[var(--muted)]">@lojadamaria • Entrega rápida</p>
+        </div>
+        <div class="mt-3 space-y-2">
+          <div class="flex items-center gap-3 bg-white/5 rounded-2xl p-2.5">
+            <div class="w-12 h-12 rounded-xl bg-pink-400/80 flex items-center justify-center text-xl">🧁</div>
+            <div class="flex-1 text-left"><p class="text-xs font-bold">Kit Brigadeiros</p><p class="text-[11px] neon font-bold">R$ 35,00</p></div>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 rounded-2xl p-2.5">
+            <div class="w-12 h-12 rounded-xl bg-amber-400/80 flex items-center justify-center text-xl">🎂</div>
+            <div class="flex-1 text-left"><p class="text-xs font-bold">Bolo no Pote</p><p class="text-[11px] neon font-bold">R$ 12,00</p></div>
+          </div>
+          <div class="flex items-center gap-3 bg-white/5 rounded-2xl p-2.5">
+            <div class="w-12 h-12 rounded-xl bg-sky-400/80 flex items-center justify-center text-xl">🍪</div>
+            <div class="flex-1 text-left"><p class="text-xs font-bold">Cookies (6un)</p><p class="text-[11px] neon font-bold">R$ 28,00</p></div>
+          </div>
+        </div>
+        <div class="mt-3 grid grid-cols-2 gap-2">
+          <div class="bg-[#25D366] text-[#04120a] text-xs font-extrabold rounded-xl py-2.5 text-center"><i class="fa-brands fa-whatsapp"></i> Pedir</div>
+          <div class="bg-[var(--neon)] text-[#04120a] text-xs font-extrabold rounded-xl py-2.5 text-center"><i class="fa-solid fa-qrcode"></i> Pagar Pix</div>
+        </div>
+        <div class="h-1.5 w-20 bg-[#1d2f27] rounded-full mx-auto mt-4"></div>
+      </div>
+      <!-- selos flutuantes -->
+      <div class="absolute -left-1 sm:left-2 top-24 bg-[var(--card)] border border-[var(--line)] rounded-2xl px-3 py-2 text-xs font-bold shadow-xl"><i class="fa-brands fa-whatsapp text-[#25D366]"></i> Novo pedido!</div>
+      <div class="absolute -right-1 sm:right-2 bottom-24 bg-[var(--card)] border border-[var(--line)] rounded-2xl px-3 py-2 text-xs font-bold shadow-xl"><i class="fa-solid fa-circle-check neon"></i> Pix recebido</div>
+    </div>
+  </div>
+</header>
+
+<!-- TENDÊNCIA / MANIFESTO -->
+<section class="py-16 border-t border-[var(--line)]">
+  <div class="max-w-3xl mx-auto px-5 text-center reveal">
+    <h2 class="font-display text-3xl sm:text-4xl font-black leading-tight">2027 vai ser o ano em que <span class="neon">todo mundo</span> terá um mini aplicativo</h2>
+    <p class="mt-5 text-lg text-[var(--muted)]">Pra organizar a rotina, pra usar na vida pessoal ou pra vender pela internet. <b class="text-white">Quem aprender a criar agora vai estar na frente.</b> Quem deixar pra depois vai ver todo mundo fazendo.</p>
+    <p class="mt-5 text-lg text-[var(--muted)]">E isso não é papo de guru, até porque eu não sou guru. Sou só uma pessoa comum que começou a fazer isso na prática — e estou mostrando todo o processo, sem esconder nada.</p>
+    <p class="mt-6 font-display text-2xl font-extrabold">E você, está fazendo o quê?</p>
+  </div>
+</section>
+
+<!-- DOR -->
+<section class="py-16 bg-[#0a1812] border-y border-[var(--line)]">
+  <div class="max-w-5xl mx-auto px-5 grid md:grid-cols-2 gap-10 items-center reveal">
+    <div>
+      <h2 class="font-display text-3xl sm:text-4xl font-black leading-tight">Você quer aprender, mas <span class="neon">trava no começo?</span></h2>
+      <p class="mt-5 text-[var(--muted)] text-lg">Você vê todo mundo falando de mini app, vê todo mundo vendendo e pensa:</p>
+      <blockquote class="mt-4 border-l-4 border-[var(--neon)] pl-4 italic text-lg">“Eu quero aprender também, mas por onde eu começo? Eu não sei programar, nunca fiz isso.”</blockquote>
+      <p class="mt-5 text-[var(--muted)] text-lg">Eu também comecei assim. Montei minha primeira loja em 5 minutos, vi funcionando e falei: <b class="text-white">agora quero aprender a criar do zero.</b> É assim que você vai começar também.</p>
+    </div>
+    <!-- Ilustração: pessoa travada -> app funcionando -->
+    <div class="card p-6">
+      <div class="flex items-center justify-between gap-3 text-center">
+        <div class="flex-1">
+          <div class="text-6xl">🤯</div>
+          <p class="text-xs mt-2 text-[var(--muted)]">Travado, sem saber<br>por onde começar</p>
+        </div>
+        <i class="fa-solid fa-arrow-right neon text-2xl"></i>
+        <div class="flex-1">
+          <div class="text-6xl">😎</div>
+          <p class="text-xs mt-2 text-[var(--muted)]">Loja no ar<br>em 5 minutos</p>
+        </div>
+      </div>
+      <div class="mt-6 h-3 rounded-full bg-white/10 overflow-hidden"><div class="h-full w-4/5 bg-gradient-to-r from-emerald-500 to-[var(--neon)] rounded-full"></div></div>
+      <p class="text-center text-xs mt-2 text-[var(--muted)]">Seu progresso começa hoje</p>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VAI MONTAR -->
+<section class="py-16">
+  <div class="max-w-5xl mx-auto px-5 text-center reveal">
+    <h2 class="font-display text-3xl sm:text-4xl font-black">O que você vai montar hoje?</h2>
+    <p class="mt-4 text-lg text-[var(--muted)] max-w-2xl mx-auto">Uma <b class="text-white">loja no link da bio</b>: um mini app que você coloca no seu Instagram. A pessoa clica, vê sua vitrine e pede pelo WhatsApp ou paga com Pix.</p>
+    <div class="grid sm:grid-cols-3 gap-5 mt-10">
+      <div class="card p-6"><div class="w-16 h-16 mx-auto rounded-2xl bg-[var(--neon)]/15 neon flex items-center justify-center text-3xl"><i class="fa-solid fa-mobile-screen-button"></i></div><h3 class="font-display text-xl font-extrabold mt-4">Vitrine</h3><p class="text-[var(--muted)] mt-2 text-sm">Seus produtos e preços, bonitos no celular.</p></div>
+      <div class="card p-6"><div class="w-16 h-16 mx-auto rounded-2xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center text-3xl"><i class="fa-brands fa-whatsapp"></i></div><h3 class="font-display text-xl font-extrabold mt-4">WhatsApp</h3><p class="text-[var(--muted)] mt-2 text-sm">Botão pra pessoa pedir direto no seu WhatsApp.</p></div>
+      <div class="card p-6"><div class="w-16 h-16 mx-auto rounded-2xl bg-sky-400/15 text-sky-300 flex items-center justify-center text-3xl"><i class="fa-brands fa-pix"></i></div><h3 class="font-display text-xl font-extrabold mt-4">Pix</h3><p class="text-[var(--muted)] mt-2 text-sm">Botão pra pessoa pagar com Pix na hora.</p></div>
+    </div>
+    <p class="mt-8 text-[var(--muted)]">Você não vai criar do zero hoje. <b class="text-white">Você vai montar.</b> Montar é o primeiro passo pra aprender a criar.</p>
+  </div>
+</section>
+
+<!-- 5 PASSOS -->
+<section class="py-16 bg-[#0a1812] border-y border-[var(--line)]">
+  <div class="max-w-4xl mx-auto px-5">
+    <div class="text-center reveal">
+      <h2 class="font-display text-3xl sm:text-4xl font-black">Como funciona em <span class="neon">5 minutos</span></h2>
+      <p class="mt-3 text-[var(--muted)] text-lg">Você não precisa saber nada. São 5 passos, 1 minuto cada.</p>
+    </div>
+    <div class="mt-10 space-y-4 reveal">
+      <div class="card p-5 flex gap-4 items-start"><div class="shrink-0 w-12 h-12 rounded-2xl bg-[var(--neon)] text-[#04120a] font-display font-black text-xl flex items-center justify-center">1</div><div><p class="text-xs neon font-bold uppercase">Minuto 1 • Nome</p><p class="font-semibold">Troque o nome da loja pro seu nome. É só digitar. ✏️</p></div></div>
+      <div class="card p-5 flex gap-4 items-start"><div class="shrink-0 w-12 h-12 rounded-2xl bg-[var(--neon)] text-[#04120a] font-display font-black text-xl flex items-center justify-center">2</div><div><p class="text-xs neon font-bold uppercase">Minuto 2 • Foto</p><p class="font-semibold">Troque a foto. Pode ser do seu celular. 📸</p></div></div>
+      <div class="card p-5 flex gap-4 items-start"><div class="shrink-0 w-12 h-12 rounded-2xl bg-[var(--neon)] text-[#04120a] font-display font-black text-xl flex items-center justify-center">3</div><div><p class="text-xs neon font-bold uppercase">Minuto 3 • Produtos</p><p class="font-semibold">Coloque seus produtos e preços. No máximo 5 pra começar, pra não travar. 🛍️</p></div></div>
+      <div class="card p-5 flex gap-4 items-start"><div class="shrink-0 w-12 h-12 rounded-2xl bg-[var(--neon)] text-[#04120a] font-display font-black text-xl flex items-center justify-center">4</div><div><p class="text-xs neon font-bold uppercase">Minuto 4 • WhatsApp e Pix</p><p class="font-semibold">Coloque seu WhatsApp e sua chave Pix. O sistema já liga os botões. 💬</p></div></div>
+      <div class="card p-5 flex gap-4 items-start border-[var(--neon)]/50"><div class="shrink-0 w-12 h-12 rounded-2xl bg-[var(--neon)] text-[#04120a] font-display font-black text-xl flex items-center justify-center">5</div><div><p class="text-xs neon font-bold uppercase">Minuto 5 • Link da bio</p><p class="font-semibold">Copie o link e cole na bio do seu Instagram. Pronto: sua loja está no ar! 🚀</p></div></div>
+    </div>
+    <div class="text-center mt-8"><a href="#oferta" data-cta class="btn pulse">QUERO MONTAR A MINHA AGORA <i class="fa-solid fa-arrow-right"></i></a></div>
+  </div>
+</section>
+
+<!-- ESCADA -->
+<section class="py-16">
+  <div class="max-w-5xl mx-auto px-5 reveal">
+    <div class="text-center">
+      <h2 class="font-display text-3xl sm:text-4xl font-black">Você aprende <span class="neon">fazendo</span>, não só assistindo</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5 mt-10 items-end">
+      <div class="card p-6 border-[var(--neon)] glow relative">
+        <span class="absolute -top-3 left-6 bg-[var(--neon)] text-[#04120a] text-[11px] font-black px-3 py-1 rounded-full">VOCÊ ESTÁ AQUI</span>
+        <div class="text-4xl">🌱</div>
+        <p class="text-xs neon font-bold uppercase mt-3">Passo 1 • Hoje</p>
+        <h3 class="font-display text-2xl font-black">Montar</h3>
+        <p class="text-[var(--muted)] text-sm mt-2">Monte sua primeira loja em 5 minutos e veja funcionando.</p>
+        <p class="font-display text-2xl font-black neon mt-4">R$ 19,90</p>
+      </div>
+      <div class="card p-6 opacity-80">
+        <div class="text-4xl">🔥</div>
+        <p class="text-xs text-orange-400 font-bold uppercase mt-3">Passo 2 • Imersão</p>
+        <h3 class="font-display text-2xl font-black">Criar</h3>
+        <p class="text-[var(--muted)] text-sm mt-2">Aprenda a criar do zero, sem modelo, do seu jeito.</p>
+        <p class="font-display text-2xl font-black mt-4">R$ 147</p>
+      </div>
+      <div class="card p-6 opacity-80">
+        <div class="text-4xl">🚀</div>
+        <p class="text-xs text-sky-300 font-bold uppercase mt-3">Passo 3 • Mentoria</p>
+        <h3 class="font-display text-2xl font-black">Vender</h3>
+        <p class="text-[var(--muted)] text-sm mt-2">Aprenda a vender todo mês com seus apps.</p>
+        <p class="font-display text-2xl font-black mt-4">R$ 997</p>
+      </div>
+    </div>
+    <p class="text-center text-[var(--muted)] mt-8 max-w-2xl mx-auto">Não adianta pular pro criar se você nunca montou. <b class="text-white">Montar primeiro te dá confiança. Criar depois te dá liberdade.</b></p>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="oferta" class="py-16 bg-grid border-y border-[var(--line)]">
+  <div class="max-w-3xl mx-auto px-5 reveal">
+    <div class="card p-7 sm:p-10 border-[var(--neon)]/60 glow">
+      <h2 class="font-display text-3xl sm:text-4xl font-black text-center">O que você recebe <span class="neon">hoje</span></h2>
+      <ul class="mt-8 space-y-4">
+        <li class="flex gap-3"><i class="fa-solid fa-circle-check neon text-xl mt-0.5"></i><div><b>1 modelo de loja pronto</b><p class="text-sm text-[var(--muted)]">Loja no link da bio, com vitrine, WhatsApp e Pix. Já vem pronto.</p></div></li>
+        <li class="flex gap-3"><i class="fa-solid fa-circle-check neon text-xl mt-0.5"></i><div><b>Painel para configurar</b><p class="text-sm text-[var(--muted)]">Você mesmo troca tudo. Sem precisar chamar ninguém.</p></div></li>
+        <li class="flex gap-3"><i class="fa-solid fa-circle-check neon text-xl mt-0.5"></i><div><b>Link da sua loja</b><p class="text-sm text-[var(--muted)]">Pra colocar na bio do seu Instagram.</p></div></li>
+        <li class="flex gap-3"><i class="fa-solid fa-circle-check neon text-xl mt-0.5"></i><div><b>Vídeo de 5 minutos</b><p class="text-sm text-[var(--muted)]">Eu te mostrando o passo a passo, do zero, sem enrolação.</p></div></li>
+      </ul>
+      <div class="mt-8 text-center">
+        <p class="text-[var(--muted)] line-through">De R$ 97,00</p>
+        <p class="font-display text-6xl font-black neon leading-none mt-1">R$ 19,90</p>
+        <p class="text-sm text-[var(--muted)] mt-2">pagamento único • acesso imediato</p>
+        <a href="#" data-cta data-checkout class="btn pulse w-full sm:w-auto mt-6 text-lg">QUERO MONTAR MEU PRIMEIRO APP <i class="fa-solid fa-arrow-right"></i></a>
+        <p class="text-xs text-[var(--muted)] mt-4"><i class="fa-solid fa-lock"></i> Compra 100% segura • <i class="fa-solid fa-bolt"></i> Acesso na hora</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-16">
+  <div class="max-w-3xl mx-auto px-5 reveal">
+    <h2 class="font-display text-3xl sm:text-4xl font-black text-center">Perguntas de quem está começando</h2>
+    <div class="mt-8 space-y-3">
+      <details class="card p-5"><summary class="flex justify-between gap-3 font-bold">Eu nunca fiz isso, vou conseguir? <i class="fa-solid fa-chevron-down chev neon transition"></i></summary><p class="text-[var(--muted)] mt-3">Sim. Você não precisa saber nada. É só trocar nome, foto e preço. Em 5 minutos você consegue.</p></details>
+      <details class="card p-5"><summary class="flex justify-between gap-3 font-bold">Preciso saber programar? <i class="fa-solid fa-chevron-down chev neon transition"></i></summary><p class="text-[var(--muted)] mt-3">Não. Você só configura. Criar do zero você aprende depois, na imersão.</p></details>
+      <details class="card p-5"><summary class="flex justify-between gap-3 font-bold">Preciso criar conta em outro lugar? <i class="fa-solid fa-chevron-down chev neon transition"></i></summary><p class="text-[var(--muted)] mt-3">Não. Você usa o meu sistema. Só entra com login e senha.</p></details>
+      <details class="card p-5"><summary class="flex justify-between gap-3 font-bold">É pra eu vender? <i class="fa-solid fa-chevron-down chev neon transition"></i></summary><p class="text-[var(--muted)] mt-3">Esse de R$ 19,90 é pra você montar a sua e usar. Pra aprender a criar pra vender, é na imersão.</p></details>
+      <details class="card p-5"><summary class="flex justify-between gap-3 font-bold">E se eu travar? <i class="fa-solid fa-chevron-down chev neon transition"></i></summary><p class="text-[var(--muted)] mt-3">Tem vídeo de 5 minutos mostrando tudo. É só seguir passo a passo.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="py-16 bg-[#0a1812] border-t border-[var(--line)] text-center">
+  <div class="max-w-2xl mx-auto px-5 reveal">
+    <div class="text-5xl">📱</div>
+    <h2 class="font-display text-3xl sm:text-4xl font-black mt-3">Quem começa agora, sai na frente.</h2>
+    <p class="text-[var(--muted)] mt-3 text-lg">Em 5 minutos sua loja pode estar no ar. E você?</p>
+    <a href="#oferta" data-cta class="btn pulse mt-7 text-lg">COMEÇAR AGORA POR R$ 19,90 <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<footer class="py-8 text-center text-xs text-[var(--muted)] px-5 pb-28 sm:pb-8">
+  © 2026 • Os resultados dependem da sua aplicação e dedicação. Este produto não garante ganhos.
+</footer>
+
+<!-- CTA fixo mobile -->
+<div class="fixed bottom-0 inset-x-0 z-40 sm:hidden p-3 bg-[var(--bg)]/95 backdrop-blur border-t border-[var(--line)]">
+  <a href="#oferta" data-cta class="btn w-full !py-3.5">QUERO MONTAR MEU APP • R$ 19,90</a>
+</div>
+
+<script>
+  // >>> COLOQUE AQUI O LINK DE CHECKOUT (Hotmart, Kiwify, Pix, WhatsApp, etc.)
+  var CHECKOUT_URL = '';
+
+  document.querySelectorAll('[data-checkout]').forEach(function (a) {
+    if (CHECKOUT_URL) a.href = CHECKOUT_URL;
+    else a.addEventListener('click', function (e) { e.preventDefault(); alert('Configure o CHECKOUT_URL em views/sales-miniapp.html'); });
+  });
+
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+</script>
+</body>
+</html>

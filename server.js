@@ -114,8 +114,10 @@ function serveSalesPage(req, res, slug = 'home') {
   }
 }
 
+// Página principal: Mini App em 5 Minutos (página anterior continua em /p/home)
 app.get('/', (req, res) => {
-  serveSalesPage(req, res, 'home');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  res.sendFile(path.join(__dirname, 'views', 'sales-miniapp.html'));
 });
 
 app.get('/login', (req, res) => {
