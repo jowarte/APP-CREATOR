@@ -225,12 +225,13 @@
 </div>
 
 <script>
-  // >>> COLOQUE AQUI O LINK DE CHECKOUT (Hotmart, Kiwify, Pix, WhatsApp, etc.)
-  var CHECKOUT_URL = '';
+  // Lê o link de checkout configurado no painel (/adm -> Planos & Ofertas) ou usa o fallback
+  var _conf = window.__INITIAL_CONFIG__ || {};
+  var _plan = (_conf.plans && _conf.plans[0]) || {};
+  var CHECKOUT_URL = (_plan.checkoutUrl && _plan.checkoutUrl !== '#') ? _plan.checkoutUrl : 'https://pay.cakto.com.br/eibd9is_1437663';
 
   document.querySelectorAll('[data-checkout]').forEach(function (a) {
-    if (CHECKOUT_URL) a.href = CHECKOUT_URL;
-    else a.addEventListener('click', function (e) { e.preventDefault(); alert('Configure o CHECKOUT_URL em views/sales-miniapp.html'); });
+    a.href = CHECKOUT_URL;
   });
 
   var io = new IntersectionObserver(function (es) {
