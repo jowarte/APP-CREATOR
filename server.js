@@ -13,7 +13,31 @@ const PORT = process.env.PORT || 3040;
 app.set('trust proxy', 1);
 
 // Aguarda o banco (Postgres) estar pronto antes de atender requisicoes
-const dbReady = db.init().catch(e => console.error('[db] init erro:', e));
+const dbReady = db.init().catch(e => console.error('[db] init erro:', e)).then(() => ensureMiniAppPage());
+
+// Garante que a pagina "Mini App em 5 Minutos" exista na lista de paginas do painel (/adm)
+function ensureMiniAppPage() {
+  try {
+    const data = db.readDb();
+    if (!Array.isArray(data.pages)) data.pages = [];
+    if (data.pages.some(p => p.id === 'page_miniapp')) return;
+    data.pages.forEach(p => { p.isHome = false; });
+    data.pages.push({
+      id: 'page_miniapp',
+      name: 'Mini App em 5 Minutos — Página de Vendas',
+      slug: 'mini-app',
+      template: 'miniapp',
+      isHome: true,
+      status: 'active',
+      views: 0,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      pixels: { facebookPixelId: '', googleAnalyticsId: '', tiktokPixelId: '', salesCheckoutEvent: 'InitiateCheckout', customHead: '', customBody: '' }
+    });
+    db.writeDb(data);
+    console.log('[db] Pagina Mini App adicionada e definida como principal.');
+  } catch (e) { console.error('[db] ensureMiniAppPage erro:', e); }
+}
 app.use((req, res, next) => { dbReady.then(() => next()); });
 
 // Middleware
@@ -68,6 +92,11 @@ function serveSalesPage(req, res, slug = 'home') {
       quiz: currentDb.quiz
     };
 
+    if (targetPage && targetPage.template === 'miniapp') {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      return res.sendFile(path.join(__dirname, 'views', 'sales-miniapp.html'));
+    }
+
     const isReconexaoPage = !!(targetPage && (targetPage.template === 'reconexao' || targetPage.slug === 'reconexao' || targetPage.id === 'page_reconexao'));
     const viewFile = isReconexaoPage ? 'sales-reconexao.html' : 'index.html';
     let html = fs.readFileSync(path.join(__dirname, 'views', viewFile), 'utf8');
@@ -116,8 +145,7 @@ function serveSalesPage(req, res, slug = 'home') {
 
 // Página principal: Mini App em 5 Minutos (página anterior continua em /p/home)
 app.get('/', (req, res) => {
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-  res.sendFile(path.join(__dirname, 'views', 'sales-miniapp.html'));
+  serveSalesPage(req, res, 'home');
 });
 
 app.get('/login', (req, res) => {
