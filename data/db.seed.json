@@ -1,0 +1,1239 @@
+{
+  "settings": {
+    "brandName": "FIT APP",
+    "brandPrefix": "FIT",
+    "brandSuffix": "APP",
+    "announcementBar": "NÃO É PLANILHA • SEU PRÓPRIO APP DE RECORRÊNCIA • 1.000+ EXERCÍCIOS EM VÍDEO E GIF",
+    "heroBadge": "VOCÊ É O DONO DO SISTEMA",
+    "heroTitle": "NÃO É EBOOK. NÃO É PLANILHA. É O SEU PRÓPRIO APP DE FITNESS QUE VENDE TODO MÊS.",
+    "heroSubtitle": "Você já viu anúncio de planilha de treino, dieta, jejum... Se tem tanto anúncio é porque vende. Mas planilha é PDF, a pessoa abandona. App fica no celular, ela abre todo dia.",
+    "heroCtaText": "QUERO MEU APP POR R$ 197",
+    "heroSubtext": "R$ 197 único + R$ 37/mês manutenção • Atualizações grátis • 7 dias de garantia",
+    "heroNotice": "Página demonstrativa — checkout ainda não conectado",
+    "stat1Value": "1.000+",
+    "stat1Label": "exercícios prontos",
+    "stat2Value": "R$ 47",
+    "stat2Label": "exemplo de acesso/mês",
+    "stat3Value": "24h",
+    "stat3Label": "entrega da instalação",
+    "heroFloatingBadge": "O app vive no celular do cliente. Treino, rotina e progresso todos os dias.",
+    "heroImage": "/images/hero_gym_woman.webp",
+    "contactEmail": "contato@appmake.online",
+    "contactWhatsapp": "5511999999999",
+    "footerCopyright": "© Fit App / TreinoApp • Página demonstrativa • Exemplo de receita não é promessa de resultado.",
+    "settings": {
+      "brandPrefix": "FIT"
+    }
+  },
+  "vsl": {
+    "badge": "VSL • 3 MINUTOS",
+    "title": "ASSISTA SEM ENROLAÇÃO",
+    "description": "Mostro o painel, como colocar sua marca, como criar oferta com IA e como lucrar com recorrência.",
+    "videoType": "upload",
+    "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "youtubeId": "dQw4w9WgXcQ",
+    "uploadedVideoUrl": "/uploads/videos/1795144347932-255063371.mp4",
+    "customEmbedUrl": "",
+    "posterImage": "/uploads/images/vsl-poster-1795211608213.jpg",
+    "durationLabel": "03:00",
+    "buttonLabel": "Prévia • toque para simular",
+    "videoFitting": "cover",
+    "aspectRatio": "4:5",
+    "delayEnabled": true,
+    "delayMinutes": 4,
+    "delaySeconds": 30,
+    "delayTrigger": "load",
+    "delayRememberVisitor": true,
+    "hideProgressBar": true,
+    "mobileDifferentVideo": true,
+    "mobileVideoType": "upload",
+    "mobileYoutubeUrl": "",
+    "mobileYoutubeId": "",
+    "mobileUploadedVideoUrl": ""
+  },
+  "plans": [
+    {
+      "id": "plan-vitalicio",
+      "name": "FIT APP COMPLETO",
+      "badge": "MAIS ESCOLHIDO",
+      "price": "197",
+      "period": "único",
+      "maintenance": "+ R$ 37/mês manutenção",
+      "guarantee": "Atualizações grátis • 7 dias de garantia",
+      "buttonText": "QUERO MEU APP AGORA",
+      "checkoutUrl": "https://pay.cakto.com.br/anojtoj_1338788",
+      "isPopular": true,
+      "features": [
+        "Sistema 100% White-Label com sua própria marca",
+        "Mais de 1.000 exercícios em GIF e Vídeo prontos",
+        "Painel Super Admin com controle total de alunos",
+        "Estúdio de IA para criar ofertas e páginas de venda",
+        "Entrega em 24h configurado no seu domínio",
+        "Sem comissão por aluno — o dinheiro das mensalidades é 100% seu"
+      ]
+    }
+  ],
+  "orderBump": {
+    "active": true,
+    "badge": "ORDER BUMP OPCIONAL",
+    "title": "Instalação feita pra você por + R$ 67",
+    "description": "Recebe pronto, não mexe em nada.",
+    "price": 67,
+    "combinedPrice": "264",
+    "checkoutUrl": "https://pay.cakto.com.br/36yg8ob_1338962"
+  },
+  "sections": {
+    "comparisonPlanilhaTitle": "Vende 1x e some",
+    "comparisonPlanilhaItems": [
+      "PDF que a pessoa abandona",
+      "Sem vídeo, sem experiência",
+      "Vende 1x por R$ 27",
+      "Sem recorrência, sem rotina atualizada"
+    ],
+    "comparisonAppTitle": "Fica no celular",
+    "comparisonAppItems": [
+      "Fica no celular do cliente",
+      "Vídeo + GIF em cada exercício",
+      "Vende acesso todo mês",
+      "Rotina atualizada e acompanhamento"
+    ],
+    "calculatorTitle": "O modelo é simples: recorrência",
+    "calculatorSubtitle": "Você não precisa de 10.000 seguidores. Precisa de alunos que pagam todo mês para ter o treino organizado no celular.",
+    "calculatorExamples": [
+      {
+        "clients": 10,
+        "price": 47,
+        "total": "R$ 470/mês"
+      },
+      {
+        "clients": 20,
+        "price": 47,
+        "total": "R$ 940/mês"
+      },
+      {
+        "clients": 50,
+        "price": 47,
+        "total": "R$ 2.350/mês"
+      },
+      {
+        "clients": 100,
+        "price": 47,
+        "total": "R$ 4.700/mês"
+      }
+    ],
+    "guaranteeDays": "7 dias de garantia",
+    "guaranteeText": "Não era isso? Seu dinheiro volta. Se não for pra você, por qualquer motivo, até “mudei de ideia”, devolvo 100%."
+  },
+  "faq": [
+    {
+      "q": "Preciso saber programar?",
+      "a": "Não. Depois de instalar, você controla tudo pelo painel. A aula mostra o caminho passo a passo."
+    },
+    {
+      "q": "Preciso de domínio?",
+      "a": "Sim. A aula de instalação mostra como registrar e conectar o seu domínio."
+    },
+    {
+      "q": "Posso cancelar a manutenção?",
+      "a": "Sim. Mas sem a manutenção o app para, porque ela mantém o app no ar, os vídeos, o servidor e o suporte."
+    },
+    {
+      "q": "As atualizações são pagas?",
+      "a": "Não. As atualizações são gratuitas."
+    },
+    {
+      "q": "Posso começar pelo celular?",
+      "a": "Sim. Você pode gerenciar o painel e vender pelo celular."
+    }
+  ],
+  "quiz": {
+    "enabled": true,
+    "title": "Descubra seu potencial de faturamento com seu próprio App",
+    "subtitle": "Responda 4 perguntas rápidas e veja quanto você pode lucrar por mês:",
+    "questions": [
+      {
+        "id": 1,
+        "question": "Qual é o seu perfil de atuação?",
+        "options": [
+          {
+            "text": "Personal Trainer / Educador Físico",
+            "score": 20
+          },
+          {
+            "text": "Nutricionista / Coach de Saúde",
+            "score": 15
+          },
+          {
+            "text": "Criador de Conteúdo / Influencer Fitness",
+            "score": 25
+          },
+          {
+            "text": "Produtor Digital (já vendo planilha ou ebook)",
+            "score": 30
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "question": "Quantos alunos ou seguidores você tem contato direto?",
+        "options": [
+          {
+            "text": "Até 10 alunos particulares",
+            "score": 10,
+            "potential": "R$ 470 a R$ 940/mês"
+          },
+          {
+            "text": "De 11 a 30 alunos",
+            "score": 25,
+            "potential": "R$ 1.410 a R$ 2.800/mês"
+          },
+          {
+            "text": "De 31 a 100 alunos ou seguidores ativos",
+            "score": 40,
+            "potential": "R$ 3.500 a R$ 4.700/mês"
+          },
+          {
+            "text": "Mais de 100 seguidores engajados",
+            "score": 50,
+            "potential": "R$ 5.000 a R$ 15.000+/mês"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "question": "Como você envia treinos e dietas hoje?",
+        "options": [
+          {
+            "text": "Planilhas de Excel ou Google Sheets",
+            "score": 15
+          },
+          {
+            "text": "Arquivos PDF no WhatsApp",
+            "score": 15
+          },
+          {
+            "text": "Apenas anotações e mensagens de texto",
+            "score": 10
+          },
+          {
+            "text": "Ainda não entrego online, quero começar agora",
+            "score": 20
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "question": "O que mais te impede de ter seu app hoje?",
+        "options": [
+          {
+            "text": "Achar que custa caro demais (R$ 20k - 50k)",
+            "score": 25
+          },
+          {
+            "text": "Não saber programar ou configurar servidores",
+            "score": 25
+          },
+          {
+            "text": "Falta de tempo para cadastrar centenas de exercícios",
+            "score": 25
+          },
+          {
+            "text": "Nunca encontrei uma plataforma pronta White-Label",
+            "score": 25
+          }
+        ]
+      }
+    ],
+    "leadCapture": {
+      "title": "Parabéns! Sua projeção foi calculada com sucesso",
+      "subtitle": "Insira seu WhatsApp e Nome para desbloquear o relatório de faturamento e a condição exclusiva de R$ 197:",
+      "buttonText": "DESBLOQUEAR OFERTA EXCLUSIVA"
+    }
+  },
+  "pixels": {
+    "facebookPixelId": "1099884963052081",
+    "facebookApiToken": "",
+    "googleAnalyticsId": "",
+    "tiktokPixelId": "",
+    "customHead": "",
+    "customBody": "",
+    "quizFacebookPixelId": "1099884963052081",
+    "quizCtaEvent": "ViewContent",
+    "salesCheckoutEvent": "InitiateCheckout",
+    "quizCaptureEvent": "Lead"
+  },
+  "webhooks": {
+    "inboundSecret": "appmake_secret_2026",
+    "outboundWebhooks": [
+      {
+        "url": "https://noeflow.com/api/webhooks/ext/webhook-83crm"
+      }
+    ],
+    "aiTrackingConfig": {
+      "enabled": true,
+      "abandonDelayMinutes": 2,
+      "sendOnLeadCapture": true,
+      "sendOnAbandon": true,
+      "sendOnCheckoutClick": true,
+      "sendOnPurchase": true
+    },
+    "logs": [
+      {
+        "id": "ai_1795262965000",
+        "receivedAt": "2026-11-21T12:09:25.000Z",
+        "event": "outbound:lead_captured",
+        "sender": "appmake_ai_tracker",
+        "payload": {
+          "nome": "MARCIO GEOVANE SILVA DE PAULA",
+          "whatsapp": "(55) 69933-5550",
+          "tag_fluxo": "abandonou_quiz",
+          "ultima_etapa": "Deixou WhatsApp (Lead)"
+        }
+      },
+      {
+        "id": "hook_1794946073459",
+        "receivedAt": "2026-11-17T20:07:53.459Z",
+        "event": "order_approved",
+        "sender": "node",
+        "payload": {
+          "event": "order_approved",
+          "status": "paid",
+          "customer": {
+            "name": "Mariana Lima",
+            "email": "mariana@exemplo.com",
+            "phone": "21999998888"
+          },
+          "order": {
+            "id": "ord_12345",
+            "amount": 197
+          }
+        }
+      }
+    ]
+  },
+  "leads": [
+    {
+      "id": "lead_1795262964349",
+      "name": "MARCIO GEOVANE SILVA DE PAULA",
+      "whatsapp": "(55) 69933-5550",
+      "email": "",
+      "answers": [
+        {
+          "question": "Origem",
+          "selected": "Quiz-Fit-App-Revenda"
+        }
+      ],
+      "estimatedEarnings": "Perfil Dono de App (MRR)",
+      "pageSlug": "quiz",
+      "aiWebhookSentAt": "2026-11-21T12:09:25.000Z",
+      "aiWebhookEvent": "lead_captured",
+      "createdAt": "2026-11-21T12:09:24.349Z"
+    },
+    {
+      "id": "sale_1794946073459",
+      "name": "Mariana Lima",
+      "email": "mariana@exemplo.com",
+      "whatsapp": "21999998888",
+      "estimatedEarnings": "COMPRA APROVADA",
+      "source": "checkout_webhook",
+      "createdAt": "2026-11-17T20:07:53.459Z"
+    },
+    {
+      "id": "lead_1794946064979",
+      "name": "Carlos Personal",
+      "whatsapp": "11988887777",
+      "email": "carlos@fit.com",
+      "answers": [
+        {
+          "question": "Qual é o seu perfil?",
+          "selected": "Personal Trainer"
+        },
+        {
+          "question": "Quantos alunos?",
+          "selected": "11 a 30 alunos"
+        }
+      ],
+      "estimatedEarnings": "R$ 1.410 a R$ 2.800/mês",
+      "createdAt": "2026-11-17T20:07:44.979Z"
+    }
+  ],
+  "metrics": {
+    "pageViews": 137,
+    "quizStarts": 38,
+    "quizCompletions": 31,
+    "checkoutClicks": 17
+  },
+  "adminAuth": {
+    "username": "admin",
+    "password": "123"
+  },
+  "pages": [
+    {
+      "id": "page_home",
+      "name": "Página Principal (Home)",
+      "slug": "home",
+      "isHome": false,
+      "status": "active",
+      "createdAt": "2026-11-17T20:22:26.031Z",
+      "updatedAt": "2026-11-21T12:55:20.381Z",
+      "views": 125,
+      "settings": {
+        "brandName": "FIT APP",
+        "brandPrefix": "FIT",
+        "brandSuffix": "APP",
+        "announcementBar": "NÃO É PLANILHA • SEU PRÓPRIO APP DE RECORRÊNCIA • 1.000+ EXERCÍCIOS EM VÍDEO E GIF",
+        "heroBadge": "VOCÊ É O DONO DO SISTEMA",
+        "heroTitle": "NÃO É EBOOK. NÃO É PLANILHA. É O SEU PRÓPRIO APP DE FITNESS QUE VENDE TODO MÊS.",
+        "heroSubtitle": "Você já viu anúncio de planilha de treino, dieta, jejum... Se tem tanto anúncio é porque vende. Mas planilha é PDF, a pessoa abandona. App fica no celular, ela abre todo dia.",
+        "heroCtaText": "QUERO MEU APP POR R$ 197",
+        "heroSubtext": "R$ 197 único + R$ 37/mês manutenção • Atualizações grátis • 7 dias de garantia",
+        "heroNotice": "Página demonstrativa — checkout ainda não conectado",
+        "stat1Value": "1.000+",
+        "stat1Label": "exercícios prontos",
+        "stat2Value": "R$ 47",
+        "stat2Label": "exemplo de acesso/mês",
+        "stat3Value": "24h",
+        "stat3Label": "entrega da instalação",
+        "heroFloatingBadge": "O app vive no celular do cliente. Treino, rotina e progresso todos os dias.",
+        "heroImage": "/images/hero_gym_woman.webp",
+        "contactEmail": "contato@appmake.online",
+        "contactWhatsapp": "5511999999999",
+        "footerCopyright": "© Fit App / TreinoApp • Página demonstrativa • Exemplo de receita não é promessa de resultado."
+      },
+      "vsl": {
+        "aspectRatio": "4:5",
+        "mobileDifferentVideo": true,
+        "mobileVideoType": "upload",
+        "mobileYoutubeUrl": "",
+        "mobileYoutubeId": "",
+        "mobileUploadedVideoUrl": "",
+        "delayEnabled": true,
+        "delayMinutes": 4,
+        "delaySeconds": 30,
+        "delayTrigger": "load",
+        "delayRememberVisitor": true,
+        "badge": "VSL • 3 MINUTOS",
+        "title": "ASSISTA SEM ENROLAÇÃO",
+        "description": "Mostro o painel, como colocar sua marca, como criar oferta com IA e como lucrar com recorrência.",
+        "videoType": "upload",
+        "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "youtubeId": "dQw4w9WgXcQ",
+        "uploadedVideoUrl": "/uploads/videos/1795144347932-255063371.mp4",
+        "customEmbedUrl": "",
+        "posterImage": "/uploads/images/vsl-poster-1795211608213.jpg",
+        "durationLabel": "03:00",
+        "buttonLabel": "Prévia • toque para simular",
+        "videoFitting": "cover",
+        "hideProgressBar": true
+      },
+      "plans": [
+        {
+          "id": "plan-vitalicio",
+          "name": "FIT APP COMPLETO",
+          "badge": "MAIS ESCOLHIDO",
+          "price": "197",
+          "period": "único",
+          "maintenance": "+ R$ 37/mês manutenção",
+          "guarantee": "Atualizações grátis • 7 dias de garantia",
+          "buttonText": "QUERO MEU APP AGORA",
+          "checkoutUrl": "https://pay.cakto.com.br/anojtoj_1338788",
+          "isPopular": true,
+          "features": [
+            "Sistema 100% White-Label com sua própria marca",
+            "Mais de 1.000 exercícios em GIF e Vídeo prontos",
+            "Painel Super Admin com controle total de alunos",
+            "Estúdio de IA para criar ofertas e páginas de venda",
+            "Entrega em 24h configurado no seu domínio",
+            "Sem comissão por aluno — o dinheiro das mensalidades é 100% seu"
+          ]
+        }
+      ],
+      "orderBump": {
+        "active": true,
+        "badge": "ORDER BUMP OPCIONAL",
+        "title": "Instalação feita pra você por + R$ 67",
+        "description": "Recebe pronto, não mexe em nada.",
+        "price": 67,
+        "combinedPrice": "264",
+        "checkoutUrl": "https://pay.cakto.com.br/36yg8ob_1338962"
+      },
+      "sections": {
+        "comparisonPlanilhaTitle": "Vende 1x e some",
+        "comparisonPlanilhaItems": [
+          "PDF que a pessoa abandona",
+          "Sem vídeo, sem experiência",
+          "Vende 1x por R$ 27",
+          "Sem recorrência, sem rotina atualizada"
+        ],
+        "comparisonAppTitle": "Fica no celular",
+        "comparisonAppItems": [
+          "Fica no celular do cliente",
+          "Vídeo + GIF em cada exercício",
+          "Vende acesso todo mês",
+          "Rotina atualizada e acompanhamento"
+        ],
+        "calculatorTitle": "O modelo é simples: recorrência",
+        "calculatorSubtitle": "Você não precisa de 10.000 seguidores. Precisa de alunos que pagam todo mês para ter o treino organizado no celular.",
+        "calculatorExamples": [
+          {
+            "clients": 10,
+            "price": 47,
+            "total": "R$ 470/mês"
+          },
+          {
+            "clients": 20,
+            "price": 47,
+            "total": "R$ 940/mês"
+          },
+          {
+            "clients": 50,
+            "price": 47,
+            "total": "R$ 2.350/mês"
+          },
+          {
+            "clients": 100,
+            "price": 47,
+            "total": "R$ 4.700/mês"
+          }
+        ],
+        "guaranteeDays": "7 dias de garantia",
+        "guaranteeText": "Não era isso? Seu dinheiro volta. Se não for pra você, por qualquer motivo, até “mudei de ideia”, devolvo 100%."
+      },
+      "faq": [
+        {
+          "q": "Preciso saber programar?",
+          "a": "Não. Depois de instalar, você controla tudo pelo painel. A aula mostra o caminho passo a passo."
+        },
+        {
+          "q": "Preciso de domínio?",
+          "a": "Sim. A aula de instalação mostra como registrar e conectar o seu domínio."
+        },
+        {
+          "q": "Posso cancelar a manutenção?",
+          "a": "Sim. Mas sem a manutenção o app para, porque ela mantém o app no ar, os vídeos, o servidor e o suporte."
+        },
+        {
+          "q": "As atualizações são pagas?",
+          "a": "Não. As atualizações são gratuitas."
+        },
+        {
+          "q": "Posso começar pelo celular?",
+          "a": "Sim. Você pode gerenciar o painel e vender pelo celular."
+        }
+      ],
+      "pixels": {
+        "facebookPixelId": "1099884963052081",
+        "facebookApiToken": "",
+        "googleAnalyticsId": "",
+        "tiktokPixelId": "",
+        "customHead": "",
+        "customBody": "",
+        "quizFacebookPixelId": "1099884963052081",
+        "quizCtaEvent": "ViewContent",
+        "salesCheckoutEvent": "InitiateCheckout",
+        "quizCaptureEvent": "Lead"
+      }
+    },
+    {
+      "id": "page_1794947215515_697",
+      "name": "Oferta Black Friday",
+      "slug": "black-friday",
+      "isHome": false,
+      "status": "active",
+      "createdAt": "2026-11-17T20:26:55.515Z",
+      "updatedAt": "2026-11-17T20:26:55.515Z",
+      "views": 0,
+      "settings": {
+        "brandName": "FIT APP",
+        "brandPrefix": "FIT",
+        "brandSuffix": "APP",
+        "announcementBar": "NÃO É PLANILHA • SEU PRÓPRIO APP DE RECORRÊNCIA • 1.000+ EXERCÍCIOS EM VÍDEO E GIF",
+        "heroBadge": "VOCÊ É O DONO DO SISTEMA",
+        "heroTitle": "NÃO É EBOOK. NÃO É PLANILHA. É O SEU PRÓPRIO APP DE FITNESS QUE VENDE TODO MÊS.",
+        "heroSubtitle": "Você já viu anúncio de planilha de treino, dieta, jejum... Se tem tanto anúncio é porque vende. Mas planilha é PDF, a pessoa abandona. App fica no celular, ela abre todo dia.",
+        "heroCtaText": "QUERO MEU APP POR R$ 197",
+        "heroSubtext": "R$ 197 único + R$ 37/mês manutenção • Atualizações grátis • 7 dias de garantia",
+        "heroNotice": "Página demonstrativa — checkout ainda não conectado",
+        "stat1Value": "1.000+",
+        "stat1Label": "exercícios prontos",
+        "stat2Value": "R$ 47",
+        "stat2Label": "exemplo de acesso/mês",
+        "stat3Value": "24h",
+        "stat3Label": "entrega da instalação",
+        "heroFloatingBadge": "O app vive no celular do cliente. Treino, rotina e progresso todos os dias.",
+        "heroImage": "/images/hero_gym_woman.webp",
+        "contactEmail": "contato@appmake.online",
+        "contactWhatsapp": "5511999999999",
+        "footerCopyright": "© Fit App / TreinoApp • Página demonstrativa • Exemplo de receita não é promessa de resultado."
+      },
+      "vsl": {
+        "aspectRatio": "9:16",
+        "mobileDifferentVideo": false,
+        "mobileVideoType": "youtube",
+        "mobileYoutubeUrl": "",
+        "mobileYoutubeId": "",
+        "mobileUploadedVideoUrl": "",
+        "delayEnabled": true,
+        "delayMinutes": 3,
+        "delaySeconds": 0,
+        "delayTrigger": "load",
+        "delayRememberVisitor": true,
+        "badge": "VSL • 3 MINUTOS",
+        "title": "ASSISTA SEM ENROLAÇÃO",
+        "description": "Mostro o painel, como colocar sua marca, como criar oferta com IA e como lucrar com recorrência.",
+        "videoType": "youtube",
+        "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "youtubeId": "dQw4w9WgXcQ",
+        "uploadedVideoUrl": "",
+        "customEmbedUrl": "",
+        "posterImage": "/images/hero_gym_woman.webp",
+        "durationLabel": "03:00",
+        "buttonLabel": "Prévia • toque para simular",
+        "videoFitting": "cover"
+      },
+      "plans": [
+        {
+          "id": "plan-vitalicio",
+          "name": "FIT APP COMPLETO",
+          "badge": "MAIS ESCOLHIDO",
+          "price": "197",
+          "period": "único",
+          "maintenance": "+ R$ 37/mês manutenção",
+          "guarantee": "Atualizações grátis • 7 dias de garantia",
+          "buttonText": "QUERO MEU APP AGORA",
+          "checkoutUrl": "https://pay.cakto.com.br/anojtoj_1338788",
+          "isPopular": true,
+          "features": [
+            "Sistema 100% White-Label com sua própria marca",
+            "Mais de 1.000 exercícios em GIF e Vídeo prontos",
+            "Painel Super Admin com controle total de alunos",
+            "Estúdio de IA para criar ofertas e páginas de venda",
+            "Entrega em 24h configurado no seu domínio",
+            "Sem comissão por aluno — o dinheiro das mensalidades é 100% seu"
+          ]
+        }
+      ],
+      "orderBump": {
+        "active": true,
+        "badge": "ORDER BUMP OPCIONAL",
+        "title": "Instalação feita pra você por + R$ 67",
+        "description": "Recebe pronto, não mexe em nada.",
+        "price": 67,
+        "combinedPrice": "264",
+        "checkoutUrl": "https://pay.cakto.com.br/36yg8ob_1338962"
+      },
+      "sections": {
+        "comparisonPlanilhaTitle": "Vende 1x e some",
+        "comparisonPlanilhaItems": [
+          "PDF que a pessoa abandona",
+          "Sem vídeo, sem experiência",
+          "Vende 1x por R$ 27",
+          "Sem recorrência, sem rotina atualizada"
+        ],
+        "comparisonAppTitle": "Fica no celular",
+        "comparisonAppItems": [
+          "Fica no celular do cliente",
+          "Vídeo + GIF em cada exercício",
+          "Vende acesso todo mês",
+          "Rotina atualizada e acompanhamento"
+        ],
+        "calculatorTitle": "O modelo é simples: recorrência",
+        "calculatorSubtitle": "Você não precisa de 10.000 seguidores. Precisa de alunos que pagam todo mês para ter o treino organizado no celular.",
+        "calculatorExamples": [
+          {
+            "clients": 10,
+            "price": 47,
+            "total": "R$ 470/mês"
+          },
+          {
+            "clients": 20,
+            "price": 47,
+            "total": "R$ 940/mês"
+          },
+          {
+            "clients": 50,
+            "price": 47,
+            "total": "R$ 2.350/mês"
+          },
+          {
+            "clients": 100,
+            "price": 47,
+            "total": "R$ 4.700/mês"
+          }
+        ],
+        "guaranteeDays": "7 dias de garantia",
+        "guaranteeText": "Não era isso? Seu dinheiro volta. Se não for pra você, por qualquer motivo, até “mudei de ideia”, devolvo 100%."
+      },
+      "faq": [
+        {
+          "q": "Preciso saber programar?",
+          "a": "Não. Depois de instalar, você controla tudo pelo painel. A aula mostra o caminho passo a passo."
+        },
+        {
+          "q": "Preciso de domínio?",
+          "a": "Sim. A aula de instalação mostra como registrar e conectar o seu domínio."
+        },
+        {
+          "q": "Posso cancelar a manutenção?",
+          "a": "Sim. Mas sem a manutenção o app para, porque ela mantém o app no ar, os vídeos, o servidor e o suporte."
+        },
+        {
+          "q": "As atualizações são pagas?",
+          "a": "Não. As atualizações são gratuitas."
+        },
+        {
+          "q": "Posso começar pelo celular?",
+          "a": "Sim. Você pode gerenciar o painel e vender pelo celular."
+        }
+      ],
+      "pixels": {
+        "facebookPixelId": "1099884963052081",
+        "facebookApiToken": "",
+        "googleAnalyticsId": "",
+        "tiktokPixelId": "",
+        "customHead": "",
+        "customBody": "",
+        "quizFacebookPixelId": "1099884963052081",
+        "quizCtaEvent": "ViewContent",
+        "salesCheckoutEvent": "InitiateCheckout",
+        "quizCaptureEvent": "Lead"
+      }
+    },
+    {
+      "id": "page_reconexao",
+      "name": "Método Reconexão — Página de Vendas",
+      "slug": "reconexao",
+      "template": "reconexao",
+      "isHome": true,
+      "createdAt": "2026-12-01T20:15:06.858Z",
+      "settings": {
+        "brandName": "MÉTODO RECONEXÃO",
+        "brandPrefix": "MÉTODO",
+        "brandSuffix": "RECONEXÃO",
+        "announcementBar": "♥ MÉTODO RECONEXÃO • RECUPERE A CONEXÃO SEM BRIGAS E SEM COBRANÇAS",
+        "heroBadge": "PARA QUEM AMA, MAS SENTE QUE ESTÁ SE AFASTANDO",
+        "heroTitle": "Não é falta de amor. É um padrão invisível que dá para quebrar em dias.",
+        "heroSubtitle": "Assista à apresentação rápida abaixo e descubra como sair do silêncio, das cobranças e do distanciamento emocional — mesmo que só você esteja tentando agora.",
+        "stat1Value": "12.000+",
+        "stat1Label": "mulheres acolhidas",
+        "stat2Value": "3 passos",
+        "stat2Label": "práticos por dia",
+        "stat3Value": "7 dias",
+        "stat3Label": "garantia total",
+        "footerCopyright": "© Método Reconexão • Todos os direitos reservados • 100% privado."
+      },
+      "vsl": {
+        "badge": "APRESENTAÇÃO ESPECIAL • ASSISTA AGORA",
+        "title": "Entenda o padrão por trás das suas noites em silêncio",
+        "description": "Veja em poucos minutos como mudar a dinâmica da relação sem brigas, sem humilhação e sem precisar esperar ele mudar primeiro.",
+        "videoType": "youtube",
+        "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "youtubeId": "dQw4w9WgXcQ",
+        "uploadedVideoUrl": "",
+        "posterImage": "",
+        "durationLabel": "03:00",
+        "aspectRatio": "16:9",
+        "videoFitting": "cover",
+        "hideProgressBar": true,
+        "delayEnabled": true,
+        "delayMinutes": 3,
+        "delaySeconds": 0,
+        "delayTrigger": "play",
+        "delayRememberVisitor": false
+      },
+      "plans": [
+        {
+          "id": "plan_reconexao",
+          "name": "Método Reconexão Completo",
+          "price": 97,
+          "period": "único",
+          "maintenance": "Acesso completo imediato e vitalício",
+          "buttonText": "QUERO MEU PLANO AGORA",
+          "checkoutUrl": "#"
+        }
+      ],
+      "orderBump": {
+        "enabled": true,
+        "badge": "COMPLEMENTO OPCIONAL",
+        "title": "Guia de Conversas Difíceis sem Brigas",
+        "description": "Adicione ao seu pedido com condição especial.",
+        "price": 37,
+        "checkoutUrl": "#"
+      },
+      "faq": [
+        {
+          "q": "Funciona mesmo se só eu estiver tentando mudar?",
+          "a": "Sim! Quando você muda a forma como reage ao padrão (cobrança ou silêncio), a resposta emocional dele muda naturalmente."
+        },
+        {
+          "q": "Em quanto tempo recebo o acesso?",
+          "a": "Imediatamente após a confirmação do pagamento, de forma 100% privada no seu e-mail e celular."
+        },
+        {
+          "q": "E se eu achar que não é para o meu momento?",
+          "a": "Você tem 7 dias de garantia incondicional. Basta enviar uma mensagem e devolvemos 100% do valor."
+        }
+      ],
+      "pixels": {
+        "facebookPixelId": "",
+        "googleAnalyticsId": "",
+        "tiktokPixelId": "",
+        "salesCheckoutEvent": "InitiateCheckout",
+        "customHead": "",
+        "customBody": ""
+      }
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz_metodo_reconexao",
+      "name": "Quiz Método Reconexão — Diagnóstico de Padrão",
+      "slug": "quiz",
+      "template": "reconexao",
+      "status": "active",
+      "isDefault": true,
+      "title": "Qual padrão está acabando com a sua relação?",
+      "subtitle": "Descubra em 40 segundos por que vocês se amam e mesmo assim se machucam.",
+      "badgeText": "QUIZ • MÉTODO RECONEXÃO — RESTAURANDO RELACIONAMENTOS",
+      "redirectUrl": "/reconexao",
+      "captureRedirectUrl": "",
+      "redirectStage": "result",
+      "capturePixelEvent": "Lead",
+      "captureCustomEventName": "",
+      "ctaText": "Ver meu plano personalizado",
+      "ctaEvent": "ViewContent",
+      "flowOrder": [
+        "cover",
+        "questions",
+        "capture",
+        "result"
+      ],
+      "facebookPixelId": "1099884963052081",
+      "googleAnalyticsId": "",
+      "tiktokPixelId": "",
+      "customHead": "",
+      "createdAt": "2026-12-01T14:47:41.065Z",
+      "views": 0,
+      "leadsCount": 0,
+      "stages": {
+        "flowOrder": [
+          "cover",
+          "questions",
+          "capture",
+          "result"
+        ],
+        "cover": {
+          "title": "Qual padrão está acabando com a sua relação?",
+          "subtitle": "Descubra em 40 segundos por que vocês se amam e mesmo assim se machucam.",
+          "badge": "QUIZ • MÉTODO RECONEXÃO — RESTAURANDO RELACIONAMENTOS",
+          "startBtnText": "Descobrir meu padrão",
+          "captureTitle": "Onde eu te mando sua análise completa?",
+          "captureBadge": "QUASE LÁ • SEU PADRÃO JÁ ESTÁ QUASE PRONTO",
+          "buttonText": "Continuar analisando meu padrão",
+          "captureButtonText": "Continuar analisando meu padrão",
+          "instructionText": "Preencha seu nome e um WhatsApp válido para continuar.",
+          "noticeStrong": "100% privado. Sem spam. Você pode sair quando quiser.",
+          "noticeText": "Seu padrão já foi identificado. Deixa seu nome e WhatsApp para eu liberar sua análise + seu plano de reconexão do Método Reconexão.",
+          "captureRedirectUrl": "",
+          "redirectStage": "result",
+          "capturePixelEvent": "Lead",
+          "captureCustomEventName": ""
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "title": "💍 Primeiro, onde vocês estão hoje?",
+            "subtitle": "Etapa 1 de 5 • Momento da relação",
+            "options": [
+              {
+                "emoji": "💕",
+                "title": "Namorando",
+                "sub": "Construindo a relação"
+              },
+              {
+                "emoji": "💍",
+                "title": "Noivos",
+                "sub": "Planejando o futuro juntos"
+              },
+              {
+                "emoji": "🏠",
+                "title": "Casados / União estável",
+                "sub": "Dividindo a casa e a rotina"
+              },
+              {
+                "emoji": "💔",
+                "title": "Separados mas tentando voltar",
+                "sub": "Querendo recomeçar do jeito certo"
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "title": "🌙 Qual dessas cenas mais dói no seu dia a dia?",
+            "subtitle": "Etapa 2 de 5 • Onde o silêncio aparece",
+            "options": [
+              {
+                "emoji": "📱",
+                "title": "Mando mensagem e fico olhando se ele visualizou",
+                "sub": "A espera aperta o coração"
+              },
+              {
+                "emoji": "🛏️",
+                "title": "Cama, celular, ele vira de costas e eu olho para o teto",
+                "sub": "Sozinha ao lado de quem amo"
+              },
+              {
+                "emoji": "🤐",
+                "title": "Moramos juntos como dois colegas de quarto",
+                "sub": "Sem bom dia de verdade, sem toque"
+              },
+              {
+                "emoji": "💥",
+                "title": "Pequenas coisas viram brigas grandes",
+                "sub": "Desgaste embaixo da rotina"
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "title": "🗣️ Quando o silêncio aperta e você tenta puxar conversa, o que acontece?",
+            "subtitle": "Etapa 3 de 5 • Regra 1: Sua reação",
+            "options": [
+              {
+                "emoji": "📣",
+                "title": "Tento conversar e acabo cobrando atenção",
+                "sub": "Quero perto, mas sai como cobrança"
+              },
+              {
+                "emoji": "😡",
+                "title": "Falo no momento da raiva para ser ouvida",
+                "sub": "Sinto que só assim ele presta atenção"
+              },
+              {
+                "emoji": "😶",
+                "title": "Guardo tudo calada até explodir depois",
+                "sub": "Vou me anulando aos poucos"
+              },
+              {
+                "emoji": "😢",
+                "title": "Choro ou me fecho no meu canto",
+                "sub": "A solidão vai aumentando"
+              }
+            ]
+          },
+          {
+            "id": "q4",
+            "title": "🛡️ E quando você tenta falar ou cobrar, como ele reage?",
+            "subtitle": "Etapa 4 de 5 • Regra 2: A defesa dele",
+            "options": [
+              {
+                "emoji": "🚪",
+                "title": "Se fecha ainda mais e foge da conversa",
+                "sub": "Quanto mais puxo, mais ele se afasta"
+              },
+              {
+                "emoji": "😤",
+                "title": "Fica na defensiva e diz que eu só reclamo",
+                "sub": "Tudo vira discussão"
+              },
+              {
+                "emoji": "📵",
+                "title": "Volta para o celular ou muda de assunto",
+                "sub": "Sinto que sou invisível"
+              },
+              {
+                "emoji": "❄️",
+                "title": "Fica frio por dias, num silêncio pesado",
+                "sub": "O padrão de defesa toma conta"
+              }
+            ]
+          },
+          {
+            "id": "q5",
+            "title": "🕯️ Se você pudesse aplicar 10 minutos por dia, por 7 dias, 100% em silêncio no seu celular (sem ele saber), você começaria hoje?",
+            "subtitle": "Etapa 5 de 5 • Regra 3: 7 dias em silêncio",
+            "options": [
+              {
+                "emoji": "💛",
+                "title": "Sim! Quero quebrar esse padrão em silêncio hoje",
+                "sub": "Sem brigas e sem exposição"
+              },
+              {
+                "emoji": "🌿",
+                "title": "Sim, preciso da pausa e da frase certa para falar",
+                "sub": "Quero parar de reagir na raiva"
+              },
+              {
+                "emoji": "✨",
+                "title": "Quero muito voltar a ser o lugar seguro um do outro",
+                "sub": "Antes que o silêncio vença"
+              }
+            ]
+          }
+        ],
+        "simulator": {
+          "enabled": false,
+          "title": "Termômetro de Padrão do Relacionamento",
+          "subtitle": "Ajuste a intensidade dos sinais na rotina de vocês para visualizar o padrão emocional predominante:",
+          "defaultStudents": 20,
+          "minStudents": 5,
+          "maxStudents": 100,
+          "priceOptions": [
+            27,
+            37,
+            47,
+            67,
+            97
+          ],
+          "defaultPrice": 47,
+          "defaultNewPerMonth": 18,
+          "defaultChurn": 5,
+          "platformCost": 37,
+          "tipTitle": "Por que identificar o padrão muda tudo?",
+          "tipText": "Não é falta de amor — quando vocês enxergam o ciclo invisível, parar de se machucar fica muito mais leve.",
+          "returnButtonText": "VER MEU DIAGNÓSTICO COMPLETO",
+          "returnUrl": "",
+          "simPixelEvent": "ViewContent",
+          "simCustomEventName": ""
+        },
+        "result": {
+          "title": "",
+          "subtitle": "",
+          "planilhaText": "",
+          "appText": "",
+          "ctaText": "Ver meu plano personalizado",
+          "ctaSubText": "ACESSAR MEU PLANO DE RECONEXÃO AGORA",
+          "ctaEvent": "ViewContent",
+          "footerNotice": "🔒 Acesso imediato • 100% privado e seguro",
+          "redirectUrl": "/reconexao",
+          "whatsappClosing": {
+            "enabled": false,
+            "whatsappNumber": "5511999999999",
+            "buttonText": "Conversar no WhatsApp com Especialista",
+            "messageTemplate": "Olá! Acabei de descobrir meu padrão no Quiz do Método Reconexão e quero ver meu plano personalizado!"
+          },
+          "urgencyTimer": {
+            "enabled": false,
+            "minutes": 15,
+            "text": "Seu plano personalizado fica disponível por:"
+          },
+          "celebrationConfetti": false
+        }
+      },
+      "quizVersion": "v2_3regras"
+    },
+    {
+      "id": "quiz_revenda_fitapp",
+      "name": "Quiz Fit App - Revenda & Recorrência",
+      "slug": "quiz-fitapp",
+      "status": "active",
+      "isDefault": false,
+      "title": "💪 Quer ter SEU PRÓPRIO app de fitness vendendo todo santo dia no piloto automático?",
+      "subtitle": "Responda 4 perguntas rápidas (30 segundos) e descubra quanto você pode faturar acumulando assinantes todos os dias. Não é planilha. É app de verdade",
+      "badgeText": "⚡ 30 SEGUNDOS • REVENDA & RECORRÊNCIA",
+      "redirectUrl": "http://fit-app-1c9616-187-127-28-82.traefik.me/login",
+      "ctaText": "VER COMO FUNCIONA →",
+      "createdAt": "2026-11-17T20:43:20.267Z",
+      "views": 38,
+      "leadsCount": 3,
+      "facebookPixelId": "1099884963052081",
+      "stages": {
+        "cover": {
+          "title": "💪 Quer ter SEU PRÓPRIO app de fitness vendendo todo santo dia no piloto automático?",
+          "subtitle": "Responda 4 perguntas rápidas (30 segundos) e descubra quanto você pode faturar acumulando assinantes todos os dias. Não é planilha. É app de verdade",
+          "badge": "⚡ 30 SEGUNDOS • REVENDA & RECORRÊNCIA",
+          "buttonText": "COMEÇAR SIMULAÇÃO →",
+          "captureButtonText": "COMEÇAR SIMULAÇÃO →",
+          "startBtnText": "COMEÇAR AGORA 🚀",
+          "instructionText": "Complete os dois campos para continuar.",
+          "noticeStrong": "Seus dados ficam 100% seguros.",
+          "noticeText": "Usaremos seu WhatsApp para liberar sua simulação personalizada e acesso.",
+          "captureRedirectUrl": "http://fit-app-1c9616-187-127-28-82.traefik.me/login",
+          "capturePixelEvent": "Lead",
+          "captureCustomEventName": "",
+          "captureTitle": "Pra eu te mostrar seu resultado personalizado...",
+          "captureBadge": "Passo 1 de 2",
+          "redirectStage": "result"
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "title": "🤔 Qual é o seu perfil de atuação hoje?",
+            "subtitle": "Escolha a opção que mais se aproxima da sua realidade atual:",
+            "options": [
+              {
+                "emoji": "🏋️",
+                "title": "Personal trainer autônomo",
+                "sub": "Quero prescrever treinos e ter meu próprio app"
+              },
+              {
+                "emoji": "🏢",
+                "title": "Dono de academia / studio",
+                "sub": "Quero fidelizar meus alunos e lucrar na recorrência"
+              },
+              {
+                "emoji": "🥗",
+                "title": "Sou nutri / coach de emagrecimento",
+                "sub": "Quero prescrever rotinas e acompanhar alunos no celular"
+              },
+              {
+                "emoji": "🔥",
+                "title": "Já vendo e quero escalar",
+                "sub": "Quero trocar planilha por app"
+              },
+              {
+                "emoji": "🌱",
+                "title": "Sou iniciante, ainda não vendo",
+                "sub": "Quero começar do jeito certo com um app profissional"
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "title": "📱 Você acha que um app de recorrência pode ser um negócio lucrativo pra você?",
+            "subtitle": "Por que app no celular é infinitamente melhor que planilha em PDF:",
+            "options": [
+              {
+                "emoji": "✅",
+                "title": "Sim! O cliente paga todo mês, não só uma vez",
+                "sub": "Recorrência de verdade"
+              },
+              {
+                "emoji": "✅",
+                "title": "Sim! App é muito melhor que planilha, o aluno não abandona",
+                "sub": "Mais retenção, menos desistência"
+              },
+              {
+                "emoji": "✅",
+                "title": "Sim! Quero ser o DONO do app, não só revender PDF",
+                "sub": "Marca própria, do seu jeito"
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "title": "🎯 Qual é seu maior objetivo com o Fit App?",
+            "subtitle": "Onde você quer chegar vendendo seu próprio aplicativo fitness:",
+            "options": [
+              {
+                "emoji": "👥",
+                "title": "Oferecer aos meus alunos",
+                "sub": "Entregar treinos no celular e fidelizar na recorrência"
+              },
+              {
+                "emoji": "💸",
+                "title": "Ter uma renda extra todo mês",
+                "sub": "Um ganho que se repete"
+              },
+              {
+                "emoji": "🏠",
+                "title": "Viver só da internet com meu próprio app",
+                "sub": "Seu negócio, sua rotina"
+              },
+              {
+                "emoji": "👑",
+                "title": "Ter minha marca, minha logo, meu app",
+                "sub": "Nada de parecer amador"
+              },
+              {
+                "emoji": "🚀",
+                "title": "Sair na frente antes de todo mundo vender app",
+                "sub": "Quem chega primeiro, lidera"
+              }
+            ]
+          },
+          {
+            "id": "q4",
+            "title": "💰 Quanto você estaria disposto a investir hoje para construir recorrência?",
+            "subtitle": "Com 1.000+ exercícios prontos, IA de vendas e entrega em 24h:",
+            "options": [
+              {
+                "emoji": "💎",
+                "title": "De R$100 a R$250  ",
+                "sub": "Quero começar agora"
+              },
+              {
+                "emoji": "🤔",
+                "title": "Quero começar, mas preciso ver o simulador primeiro",
+                "sub": "Bora fazer as contas juntos"
+              },
+              {
+                "emoji": "📈",
+                "title": "Investiria mais se o retorno for mensal",
+                "sub": "Se pagar todo mês, faz sentido"
+              }
+            ]
+          }
+        ],
+        "simulator": {
+          "enabled": true,
+          "title": "Simule seu ganho com recorrência",
+          "subtitle": "Você vende o acesso por quanto? Quantos alunos você acha que consegue?",
+          "defaultStudents": 20,
+          "minStudents": 5,
+          "maxStudents": 150,
+          "priceOptions": [
+            27,
+            37,
+            47,
+            67,
+            97
+          ],
+          "defaultPrice": 47,
+          "defaultNewPerMonth": 18,
+          "defaultChurn": 5,
+          "platformCost": 37,
+          "tipTitle": "Dica de Revenue Churn",
+          "tipText": "Além do churn de clientes, olhe o churn de receita. Se você perde 5% dos clientes mas todos eram do plano caro, seu faturamento pode cair 15%.",
+          "returnButtonText": "",
+          "returnUrl": "",
+          "simPixelEvent": "ViewContent",
+          "simCustomEventName": ""
+        },
+        "result": {
+          "title": "Seu resultado com o Fit App:",
+          "subtitle": "Você já entendeu que planilha abandona e app fideliza.",
+          "planilhaText": "Com planilha: você venderia 1x por R$ 27 e nunca mais veria o cliente.",
+          "appText": "Com o app: o aluno instala, usa todo dia e paga mensalidade no cartão.",
+          "ctaText": "VER COMO FUNCIONA →",
+          "redirectUrl": "http://fit-app-1c9616-187-127-28-82.traefik.me/login",
+          "whatsappClosing": {
+            "enabled": true,
+            "whatsappNumber": "5511999999999",
+            "buttonText": "Falar com Consultor no WhatsApp →",
+            "messageTemplate": "Olá! Fiz a simulação no quiz e tive um lucro estimado com o Fit App. Quero garantir meu app por R$ 197!"
+          },
+          "urgencyTimer": {
+            "enabled": true,
+            "minutes": 15,
+            "text": "⚡ Bônus de Implantação e R$ 67 de ferramentas garantido pelos próximos"
+          },
+          "celebrationConfetti": true,
+          "ctaSubText": "VER APRESENTAÇÃO EM VÍDEO",
+          "ctaEvent": "ViewContent",
+          "footerNotice": "Apresentação de 3 minutos • Sem compromisso • Veja o app funcionando no celular"
+        },
+        "flowOrder": [
+          "cover",
+          "simulator",
+          "capture",
+          "questions",
+          "result"
+        ]
+      },
+      "updatedAt": "2026-11-20T21:55:50.801Z",
+      "flowOrder": [
+        "cover",
+        "simulator",
+        "capture",
+        "questions",
+        "result"
+      ],
+      "captureRedirectUrl": "",
+      "capturePixelEvent": "Lead",
+      "captureCustomEventName": "",
+      "redirectStage": "result",
+      "template": "fitapp"
+    }
+  ]
+}

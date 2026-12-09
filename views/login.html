@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Administrativo | AppMake</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #050807;
+      --surface: #0b1110;
+      --green: #2dff8a;
+      --cyan: #35e6ff;
+    }
+    body {
+      background-color: var(--bg);
+      color: #f2fff9;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    .neon-border {
+      box-shadow: 0 0 25px rgba(45, 255, 138, 0.15);
+      border: 1px solid rgba(45, 255, 138, 0.3);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-md bg-[#0a120e] rounded-3xl p-8 neon-border shadow-2xl relative overflow-hidden">
+    <!-- Glow effect -->
+    <div class="absolute -top-24 -left-24 w-48 h-48 bg-[#2dff8a]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-[#35e6ff]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="text-center mb-8 relative z-10">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#2dff8a] text-black mb-4 shadow-lg shadow-[#2dff8a]/20">
+        <i class="fa-solid fa-dumbbell text-2xl"></i>
+      </div>
+      <h1 class="text-2xl font-black tracking-tight text-white uppercase">AppMake <span class="text-[#2dff8a]">Admin</span></h1>
+      <p class="text-sm text-gray-400 mt-1">Gerenciador da Página de Vendas & Planos</p>
+    </div>
+
+    <form id="loginForm" class="space-y-5 relative z-10">
+      <div id="errorAlert" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm flex items-center gap-2">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="errorMsg">Usuário ou senha incorretos.</span>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold tracking-wider uppercase text-gray-400 mb-2">Usuário</label>
+        <div class="relative">
+          <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+          <input type="text" id="username" required value="admin"
+                 class="w-full pl-11 pr-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-[#2dff8a] transition">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold tracking-wider uppercase text-gray-400 mb-2">Senha</label>
+        <div class="relative">
+          <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+          <input type="password" id="password" required value="123"
+                 class="w-full pl-11 pr-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-[#2dff8a] transition">
+        </div>
+        <p class="text-[11px] text-gray-500 mt-1">Acesso padrão: admin / 123</p>
+      </div>
+
+      <button type="submit" id="btnSubmit"
+              class="w-full py-4 bg-[#2dff8a] hover:bg-[#25e579] text-black font-black uppercase rounded-xl tracking-wider transition transform hover:-translate-y-0.5 shadow-lg shadow-[#2dff8a]/20 flex items-center justify-center gap-2">
+        <span>Entrar no Painel</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <div class="mt-8 text-center text-xs text-gray-600 relative z-10">
+      <a href="/" class="hover:text-gray-400 transition flex items-center justify-center gap-1">
+        <i class="fa-solid fa-arrow-left text-[10px]"></i> Voltar para a Página de Vendas
+      </a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmit');
+      const errBox = document.getElementById('errorAlert');
+      const errMsg = document.getElementById('errorMsg');
+      
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Autenticando...';
+      errBox.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          window.location.href = '/adm';
+        } else {
+          errMsg.textContent = data.message || 'Credenciais inválidas.';
+          errBox.classList.remove('hidden');
+          btn.disabled = false;
+          btn.innerHTML = '<span>Entrar no Painel</span> <i class="fa-solid fa-arrow-right"></i>';
+        }
+      } catch (err) {
+        errMsg.textContent = 'Erro ao conectar ao servidor.';
+        errBox.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerHTML = '<span>Entrar no Painel</span> <i class="fa-solid fa-arrow-right"></i>';
+      }
+    });
+  </script>
+</body>
+</html>

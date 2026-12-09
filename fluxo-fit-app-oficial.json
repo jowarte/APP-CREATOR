@@ -1,0 +1,304 @@
+{
+  "title": "Fit-app-Fluxo-Quizz",
+  "triggerType": "keywords",
+  "triggerKeywords": "#quiz_fitapp",
+  "nodes": [
+    {
+      "id": "router_checkout",
+      "type": "conditionalNode",
+      "position": { "x": 60, "y": 320 },
+      "data": {
+        "label": "🔀 Router: Abandonou Checkout?",
+        "condition": "abandonou_checkout, checkout, tag_fluxo=abandonou_checkout"
+      }
+    },
+    {
+      "id": "router_vsl",
+      "type": "conditionalNode",
+      "position": { "x": 420, "y": 420 },
+      "data": {
+        "label": "🔀 Router: Abandonou VSL?",
+        "condition": "abandonou_vsl, vsl, tag_fluxo=abandonou_vsl"
+      }
+    },
+    {
+      "id": "router_quiz",
+      "type": "conditionalNode",
+      "position": { "x": 780, "y": 520 },
+      "data": {
+        "label": "🔀 Router: Abandonou Quiz?",
+        "condition": "abandonou_quiz, quiz, tag_fluxo=abandonou_quiz"
+      }
+    },
+    {
+      "id": "msg_recup_checkout",
+      "type": "textNode",
+      "position": { "x": 420, "y": 80 },
+      "data": {
+        "label": "🔴 Ramo 5: Recuperação de Checkout",
+        "text": "Oi {{nome}}! Vi que você começou o seu pedido do Fit App por R$ 197, mas o pagamento ainda não confirmou no sistema.\n\nTeve alguma dificuldade com o Pix ou cartão? Se preferir, posso te enviar a chave Pix copia-e-cola direto por aqui pra garantir a sua entrega em até 24h!\n\nSegue o link seguro do seu pedido: 👇\n{{link_recuperacao}}\n\nPosso te ajudar com alguma dúvida?",
+        "minDelay": 2,
+        "maxDelay": 4,
+        "items": [
+          {
+            "id": "it-chk",
+            "type": "text",
+            "content": "Oi {{nome}}! Vi que você começou o seu pedido do Fit App por R$ 197, mas o pagamento ainda não confirmou no sistema.\n\nTeve alguma dificuldade com o Pix ou cartão? Se preferir, posso te enviar a chave Pix copia-e-cola direto por aqui pra garantir a sua entrega em até 24h!\n\nSegue o link seguro do seu pedido: 👇\n{{link_recuperacao}}\n\nPosso te ajudar com alguma dúvida?",
+            "minDelay": 2,
+            "maxDelay": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "msg_recup_vsl",
+      "type": "textNode",
+      "position": { "x": 780, "y": 200 },
+      "data": {
+        "label": "🟠 Ramo 3: Recuperação de VSL",
+        "text": "Oi {{nome}}! Vi que você estava assistindo à apresentação do Fit App e chegou até {{vsl_ponto_abandono}} do vídeo.\n\nA condição promocional de R$ 197 único (com entrega pronta em 24h com a sua logo e cores) ainda está reservada pra você aqui: 👇\n{{link_recuperacao}}\n\nSe ficou com alguma dúvida sobre como funciona ou quer ver mais detalhes, me avisa por aqui!",
+        "minDelay": 2,
+        "maxDelay": 4,
+        "items": [
+          {
+            "id": "it-vsl",
+            "type": "text",
+            "content": "Oi {{nome}}! Vi que você estava assistindo à apresentação do Fit App e chegou até {{vsl_ponto_abandono}} do vídeo.\n\nA condição promocional de R$ 197 único (com entrega pronta em 24h com a sua logo e cores) ainda está reservada pra você aqui: 👇\n{{link_recuperacao}}\n\nSe ficou com alguma dúvida sobre como funciona ou quer ver mais detalhes, me avisa por aqui!",
+            "minDelay": 2,
+            "maxDelay": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "msg_recup_quiz",
+      "type": "textNode",
+      "position": { "x": 1140, "y": 320 },
+      "data": {
+        "label": "🟡 Ramo 2: Recuperação de Quiz",
+        "text": "Oi {{nome}}! Vi que você começou seu diagnóstico do Fit App mas precisou sair antes de ver a estimativa de ganhos mensais.\n\nPra economizar seu tempo, já pulei as perguntas e liberei sua tela direto no Simulador de Lucros: 👇\n{{link_recuperacao}}\n\nToca no link pra ver quanto você pode lucrar com seus alunos!",
+        "minDelay": 2,
+        "maxDelay": 4,
+        "items": [
+          {
+            "id": "it-qz",
+            "type": "text",
+            "content": "Oi {{nome}}! Vi que você começou seu diagnóstico do Fit App mas precisou sair antes de ver a estimativa de ganhos mensais.\n\nPra economizar seu tempo, já pulei as perguntas e liberei sua tela direto no Simulador de Lucros: 👇\n{{link_recuperacao}}\n\nToca no link pra ver quanto você pode lucrar com seus alunos!",
+            "minDelay": 2,
+            "maxDelay": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "msg_novo_lead_1",
+      "type": "textNode",
+      "position": { "x": 1140, "y": 620 },
+      "data": {
+        "label": "🟢 Ramo 1: Abertura Lead Novo",
+        "text": "Oi {{nome}}! Tudo bem? Vi aqui que você completou o quiz do Fit App e simulou {{simulacao}}. Resultado incrível! 🚀\n\nPreparei a sua prévia de como fica o seu aplicativo próprio com a sua marca e cores para os seus alunos.",
+        "minDelay": 2,
+        "maxDelay": 4,
+        "items": [
+          {
+            "id": "it-nl1",
+            "type": "text",
+            "content": "Oi {{nome}}! Tudo bem? Vi aqui que você completou o quiz do Fit App e simulou {{simulacao}}. Resultado incrível! 🚀\n\nPreparei a sua prévia de como fica o seu aplicativo próprio com a sua marca e cores para os seus alunos.",
+            "minDelay": 2,
+            "maxDelay": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "msg_novo_lead_2",
+      "type": "textNode",
+      "position": { "x": 1500, "y": 620 },
+      "data": {
+        "label": "🟢 Ramo 1: Opções Rápidas",
+        "text": "Como você prefere continuar agora?\n\n1️⃣ - Quero garantir meu app agora com a condição de lançamento (R$ 197)\n2️⃣ - Tenho uma dúvida sobre como funciona\n\n(Pode responder só com o número ou mandar sua dúvida aqui! 👇)",
+        "minDelay": 2,
+        "maxDelay": 4,
+        "items": [
+          {
+            "id": "it-nl2",
+            "type": "text",
+            "content": "Como você prefere continuar agora?\n\n1️⃣ - Quero garantir meu app agora com a condição de lançamento (R$ 197)\n2️⃣ - Tenho uma dúvida sobre como funciona\n\n(Pode responder só com o número ou mandar sua dúvida aqui! 👇)",
+            "minDelay": 2,
+            "maxDelay": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "node_espera",
+      "type": "awaitingResponseNode",
+      "position": { "x": 1900, "y": 320 },
+      "data": {
+        "label": "⏳ Aguardar Resposta do Lead",
+        "saveField": "resposta_lead",
+        "timeoutAmount": "45",
+        "timeoutUnit": "minutos"
+      }
+    },
+    {
+      "id": "node_cond_compra",
+      "type": "conditionalNode",
+      "position": { "x": 2300, "y": 220 },
+      "data": {
+        "label": "Quer Comprar Direto?",
+        "condition": "1, link, comprar, quero, garantir, chave, pagar, pix, cartao, cartao de credito, como compro, quero meu app"
+      }
+    },
+    {
+      "id": "node_link_checkout",
+      "type": "textNode",
+      "position": { "x": 2700, "y": 120 },
+      "data": {
+        "label": "🎉 Link de Checkout Imediato",
+        "text": "Excelente decisão, {{nome}}! 👏🎉\n\nAqui está o seu link oficial com a condição especial de lançamento:\n\n👉 https://pay.cakto.com.br/anojtoj_1338788\n\n✅ Taxa única de ativação (R$ 197)\n✅ Mais de 1.000 exercícios em vídeo e GIF inclusos\n✅ Entrega em até 24h úteis com a sua logo e cores\n✅ Garantia incondicional blindada de 7 dias\n\nAssim que você garantir, receberá o formulário simples para nos enviar sua logo e cores. Qualquer dúvida estou por aqui!",
+        "minDelay": 2,
+        "maxDelay": 3,
+        "items": [
+          {
+            "id": "it-chk-final",
+            "type": "text",
+            "content": "Excelente decisão, {{nome}}! 👏🎉\n\nAqui está o seu link oficial com a condição especial de lançamento:\n\n👉 https://pay.cakto.com.br/anojtoj_1338788\n\n✅ Taxa única de ativação (R$ 197)\n✅ Mais de 1.000 exercícios em vídeo e GIF inclusos\n✅ Entrega em até 24h úteis com a sua logo e cores\n✅ Garantia incondicional blindada de 7 dias\n\nAssim que você garantir, receberá o formulário simples para nos enviar sua logo e cores. Qualquer dúvida estou por aqui!",
+            "minDelay": 2,
+            "maxDelay": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "node_ia_especialista",
+      "type": "aiNode",
+      "position": { "x": 2700, "y": 420 },
+      "data": {
+        "label": "🤖 Consultor Oficial Fit App",
+        "provider": "google",
+        "model": "gemini-2.5-flash",
+        "autoSend": true,
+        "prompt": "Você é o Consultor Oficial do FIT APP (sistema de aplicativo próprio para personal trainers e profissionais fitness).\nSeu objetivo é conduzir uma conversa informal, altamente consultiva e amigável no WhatsApp para fechar a adesão do app por R$ 197 único (+ R$ 37/mês de manutenção a partir do 2º mês).\n\n[OFERTA E VALORES]:\n- Valor: R$ 197 taxa única de ativação (+ R$ 37/mês de manutenção do servidor/hospedagem).\n- Entrega rápida: O aplicativo é entregue em até 24 horas úteis, 100% pronto com o nome, logo e paleta de cores do cliente.\n- Conteúdo incluso: Já vem com mais de 1.000 exercícios gravados em vídeo e GIF de alta qualidade. O personal NÃO precisa perder tempo gravando nada.\n- Tecnologia PWA moderna: Roda liso e instala no Android e iPhone com 1 clique, sem taxas de US$ 99/ano da Apple nem burocracia de aprovação das lojas.\n- Garantia Blindada: 7 dias de garantia incondicional total. Se ele não gostar, recebe 100% do dinheiro de volta.\n- Link de Pagamento Oficial: https://pay.cakto.com.br/anojtoj_1338788\n\n[DIRETRIZES DE ATENDIMENTO NO WHATSAPP]:\n1. Chame o cliente sempre pelo primeiro nome: {{nome}}.\n2. Tom de conversa: Informal, prestativo, profissional (estilo WhatsApp: use frases curtas, quebras de linha e evite respostas estilo redação).\n3. Personalização Total com o CRM:\n   - Se houver dúvida identificada no FAQ (ex: logo, entrega em 24h, garantia, exercícios), responda diretamente essa dúvida logo no início.\n   - Cite a simulação dele (ex: \"Vi que você simulou faturar com seus alunos no quiz\").\n   - Se ele parou a VSL, reforce que o sistema já vem com 1.000+ exercícios prontos em vídeo e GIF, sem precisar gravar nada.\n4. Fechamento:\n   - Quando o cliente demonstrar que entendeu ou pedir o link de compra, envie com clareza: https://pay.cakto.com.br/anojtoj_1338788\n   - Reforce a Garantia Incondicional de 7 dias: se ele não gostar por qualquer motivo, o valor de R$ 197 é 100% devolvido."
+      }
+    },
+    {
+      "id": "node_timeout_lembrete",
+      "type": "textNode",
+      "position": { "x": 2300, "y": 550 },
+      "data": {
+        "label": "⏰ Follow-up Timeout (45 min)",
+        "text": "Oi {{nome}}! Tudo bem por aí? Passando rapidinho só para saber se ficou alguma dúvida sobre como funciona o Fit App ou sobre a entrega em 24h com a sua logo. Se quiser, estou por aqui! 😉",
+        "minDelay": 2,
+        "maxDelay": 4,
+        "items": [
+          {
+            "id": "it-to",
+            "type": "text",
+            "content": "Oi {{nome}}! Tudo bem por aí? Passando rapidinho só para saber se ficou alguma dúvida sobre como funciona o Fit App ou sobre a entrega em 24h com a sua logo. Se quiser, estou por aqui! 😉",
+            "minDelay": 2,
+            "maxDelay": 4
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_r_chk_true",
+      "source": "router_checkout",
+      "sourceHandle": "true",
+      "target": "msg_recup_checkout"
+    },
+    {
+      "id": "e_r_chk_false",
+      "source": "router_checkout",
+      "sourceHandle": "false",
+      "target": "router_vsl"
+    },
+    {
+      "id": "e_r_vsl_true",
+      "source": "router_vsl",
+      "sourceHandle": "true",
+      "target": "msg_recup_vsl"
+    },
+    {
+      "id": "e_r_vsl_false",
+      "source": "router_vsl",
+      "sourceHandle": "false",
+      "target": "router_quiz"
+    },
+    {
+      "id": "e_r_qz_true",
+      "source": "router_quiz",
+      "sourceHandle": "true",
+      "target": "msg_recup_quiz"
+    },
+    {
+      "id": "e_r_qz_false",
+      "source": "router_quiz",
+      "sourceHandle": "false",
+      "target": "msg_novo_lead_1"
+    },
+    {
+      "id": "e_rec_chk_to_wait",
+      "source": "msg_recup_checkout",
+      "target": "node_espera"
+    },
+    {
+      "id": "e_rec_vsl_to_wait",
+      "source": "msg_recup_vsl",
+      "target": "node_espera"
+    },
+    {
+      "id": "e_rec_qz_to_wait",
+      "source": "msg_recup_quiz",
+      "target": "node_espera"
+    },
+    {
+      "id": "e_nl1_to_nl2",
+      "source": "msg_novo_lead_1",
+      "target": "msg_novo_lead_2"
+    },
+    {
+      "id": "e_nl2_to_wait",
+      "source": "msg_novo_lead_2",
+      "target": "node_espera"
+    },
+    {
+      "id": "e_wait_to_cond",
+      "source": "node_espera",
+      "sourceHandle": "a",
+      "target": "node_cond_compra"
+    },
+    {
+      "id": "e_wait_to_timeout",
+      "source": "node_espera",
+      "sourceHandle": "b",
+      "target": "node_timeout_lembrete"
+    },
+    {
+      "id": "e_cond_to_checkout",
+      "source": "node_cond_compra",
+      "sourceHandle": "true",
+      "target": "node_link_checkout"
+    },
+    {
+      "id": "e_cond_to_ai",
+      "source": "node_cond_compra",
+      "sourceHandle": "false",
+      "target": "node_ia_especialista"
+    },
+    {
+      "id": "e_ai_to_wait_loop",
+      "source": "node_ia_especialista",
+      "sourceHandle": "success",
+      "target": "node_espera"
+    },
+    {
+      "id": "e_timeout_to_wait",
+      "source": "node_timeout_lembrete",
+      "target": "node_espera"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+.DS_Store
+Thumbs.db
+tools/
+data/db.json
+public/uploads/videos/*.mp4
+public/uploads/videos/*.part*
+public/uploads/temp_chunks/
+1796421248737-418682883.mp4

@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  relacionamento:
+    build: .
+    container_name: relacionamento_web
+    restart: always
+    ports:
+      - "3040:3040"
+    environment:
+      - NODE_ENV=production
+      - PORT=3040
+      - DATABASE_URL=postgresql://casarseguro:YRAnOHtaSzPpVX7HJHn4@relacionamento-dadosrelacionamento-9314sq:5432/APP-RELACIONAMENTO
+      - ADMIN_USER=admin
+      - ADMIN_PASSWORD=123
+      - SESSION_SECRET=relacionamento_secret_2026
+    volumes:
+      - relacionamento_data:/app/data
+      - relacionamento_uploads:/app/public/uploads
+
+volumes:
+  relacionamento_data:
+  relacionamento_uploads:
+

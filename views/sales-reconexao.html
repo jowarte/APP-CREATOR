@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Método Reconexão | Restaure Seu Relacionamento Sem Brigas</title>
+
+  <!-- Google Fonts matching Quiz Método Reconexão -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS & Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #FFFBF7;
+      --surface: #FFFFFF;
+      --surface-2: #FFF5EF;
+      --line: #F2DDD3;
+      --text: #3D211D;
+      --muted: #845951;
+      --coral: #E85D5A;
+      --coral-light: #F2796B;
+      --blush: #FFEDE7;
+      --gold: #D97706;
+      --safe-area-inset-top: env(safe-area-inset-top, 0px);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .coral-shadow {
+      box-shadow: 0 14px 36px rgba(232, 93, 90, 0.28), 0 0 0 1px rgba(232, 93, 90, 0.12);
+    }
+
+    .soft-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--line);
+      box-shadow: 0 12px 32px rgba(93, 46, 38, 0.06);
+    }
+
+    /* Pitch Delay Lock */
+    html.pitch-delay-active #heroContainer,
+    html.pitch-delay-active #heroSection,
+    html.pitch-delay-active #vslDelayedContent,
+    html.pitch-delay-active #dynFixedMobileCta,
+    html.pitch-delay-active #dynFooter {
+      display: none !important;
+    }
+
+    /* Esconder Barra de Progresso / Timeline do Vídeo (Anti-Skip) */
+    .vsl-no-progress::-webkit-media-controls-timeline,
+    .vsl-no-progress::-webkit-media-controls-current-time-display,
+    .vsl-no-progress::-webkit-media-controls-time-remaining-display,
+    .vsl-no-progress::-webkit-media-controls-seek-back-button,
+    .vsl-no-progress::-webkit-media-controls-seek-forward-button {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  </style>
+
+  <script>
+    // Immediate anti-flash check for pitch delay (dual localStorage + cookie, isolated per page slug)
+    (function() {
+      try {
+        const conf = window.__INITIAL_CONFIG__ || {};
+        const v = conf.vsl || {};
+        const params = new URLSearchParams(window.location.search);
+        const bypass = params.get('delay') === 'off' || params.get('pitch') === 'true';
+        const isTest = params.has('test_delay') || params.has('reset') || params.has('teste');
+        const slug = (conf.pageInfo && conf.pageInfo.slug) || 'reconexao';
+        const pageKey = 'pitch_revealed_' + slug;
+
+        if (isTest) {
+          try {
+            localStorage.removeItem(pageKey);
+            document.cookie = pageKey + '=; path=/; max-age=0';
+          } catch(e) {}
+        }
+
+        const isWatchedStorage = (localStorage.getItem(pageKey) === 'true');
+        const isWatchedCookie = document.cookie.indexOf(pageKey + '=true') !== -1;
+        const rememberEnabled = v.delayRememberVisitor !== false;
+        const isRemembered = !isTest && rememberEnabled && (isWatchedStorage || isWatchedCookie);
+
+        if (v.delayEnabled && !bypass && !isRemembered) {
+          document.documentElement.classList.add('pitch-delay-active');
+        }
+      } catch(e) {}
+    })();
+  </script>
+
+  <div id="dynamicHeadPixels"></div>
+</head>
+<body class="min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--text)]">
+
+  <!-- Floating Delay Test Banner (Only active when URL has ?test_delay=1) -->
+  <div id="testDelayBadge" class="hidden fixed top-3 right-3 z-50 flex items-center gap-2.5 bg-white border-2 border-[#E85D5A] px-3.5 py-2 rounded-2xl shadow-xl text-xs font-mono">
+    <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#E85D5A] animate-pulse"></span>
+    <span class="text-[#5D2E26] font-sans font-bold">Delay:</span>
+    <span id="testDelayCountdown" class="text-[#E85D5A] font-bold font-mono">03:00</span>
+    <button type="button" onclick="revealDelayedContent(true)" class="ml-1.5 px-2.5 py-1 bg-[#E85D5A] text-white font-sans font-black text-[10px] uppercase rounded-lg hover:brightness-110 transition cursor-pointer">
+      Liberar Agora
+    </button>
+  </div>
+
+  <!-- Top header removido a pedido do usuário -->
+
+  <main id="top" class="relative">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="heroContainer" class="mx-auto max-w-6xl px-4 pt-8 pb-6 sm:px-6 sm:pt-12 sm:pb-10">
+      <div id="heroSection" class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 rounded-full bg-[#FFEDE7] border border-[#F5C8B8] px-4 py-1.5 text-xs font-black tracking-wide text-[#A84A45] uppercase mb-4">
+          <span>♥</span>
+          <span id="dynHeroBadge">PARA QUEM AMA, MAS SENTE QUE ESTÁ SE AFASTANDO</span>
+        </div>
+
+        <h1 id="dynHeroTitle" class="font-display text-[clamp(1.9rem,5.2vw,3.2rem)] font-bold leading-[1.1] text-[#3D211D]">
+          Se o seu relacionamento já não é mais o mesmo, <span class="text-[#E85D5A]">não foi uma briga grande</span> — foi o silêncio de todos os dias.
+        </h1>
+
+        <p id="dynHeroSubtitle" class="mt-4 text-base sm:text-lg leading-relaxed text-[var(--muted)] max-w-2xl mx-auto font-semibold">
+          Você manda mensagem e fica olhando se ele visualizou. Ou deita ao lado dele, ele vira de costas no celular e você olha para o teto com o coração apertado. Descubra as <strong>3 regras do novo jogo</strong> para mudar isso em silêncio, 10 minutos por dia.
+        </p>
+
+        <!-- Stats Row -->
+        <div class="mt-7 grid grid-cols-3 gap-3 max-w-xl mx-auto">
+          <div class="soft-card rounded-2xl p-3 sm:p-4 text-center">
+            <p id="dynStat1Value" class="font-display text-xl sm:text-2xl font-bold text-[#E85D5A]">12.000+</p>
+            <p id="dynStat1Label" class="text-[11px] sm:text-xs font-bold text-[var(--muted)] mt-0.5">mulheres acolhidas</p>
+          </div>
+          <div class="soft-card rounded-2xl p-3 sm:p-4 text-center">
+            <p id="dynStat2Value" class="font-display text-xl sm:text-2xl font-bold text-[#E85D5A]">3 passos</p>
+            <p id="dynStat2Label" class="text-[11px] sm:text-xs font-bold text-[var(--muted)] mt-0.5">práticos por dia</p>
+          </div>
+          <div class="soft-card rounded-2xl p-3 sm:p-4 text-center">
+            <p id="dynStat3Value" class="font-display text-xl sm:text-2xl font-bold text-[#E85D5A]">7 dias</p>
+            <p id="dynStat3Label" class="text-[11px] sm:text-xs font-bold text-[var(--muted)] mt-0.5">garantia total</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VSL SECTION ==================== -->
+    <section id="vslSection" class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+      <div class="soft-card rounded-[28px] p-5 sm:p-10 bg-gradient-to-b from-white to-[#FFF7F1]">
+        <div class="mb-6 max-w-2xl mx-auto text-center">
+          <p id="dynVslBadge" class="inline-block px-3 py-1 rounded-full bg-[#FFEDE7] text-[11px] font-black tracking-[0.18em] text-[#A84A45] uppercase mb-2">APRESENTAÇÃO ESPECIAL • ASSISTA AGORA</p>
+          <h2 id="dynVslTitle" class="font-display text-2xl sm:text-4xl font-bold text-[#3D211D] leading-tight">Entenda o padrão por trás das suas noites em silêncio</h2>
+          <p id="dynVslDescription" class="mt-3 text-sm sm:text-base leading-relaxed text-[var(--muted)] mx-auto font-semibold">
+            Veja em poucos minutos como mudar a dinâmica da relação sem brigas, sem humilhação e sem precisar esperar ele mudar primeiro.
+          </p>
+        </div>
+
+        <!-- Video Player Display Container -->
+        <div id="vslContainer" class="relative aspect-[9/16] w-full max-w-[310px] sm:max-w-[340px] mx-auto rounded-[36px] overflow-hidden border-4 border-[#E85D5A]/45 bg-[#1a0f0e] shadow-[0_20px_50px_rgba(232,93,90,0.22)] group cursor-pointer transition-all duration-300" onclick="handleVslPlay()">
+          <!-- Top Phone Speaker/Notch -->
+          <div id="vslPhoneNotch" class="absolute top-2.5 inset-x-0 mx-auto w-20 h-3 bg-black/80 rounded-full z-30 pointer-events-none flex items-center justify-center">
+            <div class="w-8 h-1 bg-white/25 rounded-full"></div>
+          </div>
+
+          <!-- Background poster image / video preview -->
+          <div id="vslPosterWrapper" class="absolute inset-0 w-full h-full bg-[#1a0f0e]">
+            <img id="dynVslPoster" src="/images/hero_gym_woman.webp" class="h-full w-full object-cover bg-[#1a0f0e] opacity-85 group-hover:scale-105 transition duration-500">
+          </div>
+
+          <!-- Play Button Overlay -->
+          <div id="vslPlayOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-[#3D211D]/45 group-hover:bg-[#3D211D]/35 transition z-20">
+            <div class="grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-[#E85D5A] to-[#F2796B] text-white shadow-2xl shadow-[#E85D5A]/50 group-hover:scale-110 transition duration-300">
+              <i class="fa-solid fa-play text-3xl translate-x-1"></i>
+            </div>
+            <span id="dynVslDuration" class="mt-4 px-3.5 py-1 bg-black/65 backdrop-blur rounded-full border border-white/25 text-xs font-mono font-bold text-white tracking-widest">
+              03:00
+            </span>
+            <span class="mt-2 text-xs font-extrabold text-white drop-shadow">Toque para assistir com som</span>
+          </div>
+
+          <!-- Video Element (Hidden until clicked) -->
+          <div id="vslVideoFrame" class="hidden absolute inset-0 w-full h-full bg-black z-20"></div>
+
+          <!-- Bottom Phone Home Indicator -->
+          <div id="vslPhoneHomeBar" class="absolute bottom-2.5 inset-x-0 mx-auto w-24 h-1 bg-white/30 rounded-full z-30 pointer-events-none"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PITCH DELAY WRAPPER ==================== -->
+    <div id="vslDelayedContent" style="display: none;" class="transition-opacity duration-1000 opacity-0">
+      <div id="vslTopCtaWrapper" class="mx-auto max-w-xl px-4 pt-2 pb-4 text-center">
+        <a id="btnCheckoutTop" href="#" target="_blank" onclick="trackCheckoutClick()" class="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#E85D5A] to-[#F2796B] px-10 py-4 text-center text-base sm:text-lg font-black text-white coral-shadow transition hover:brightness-105 active:scale-[.98]">
+          <span id="dynOfferButtonTextTop">QUERO MEU PLANO AGORA</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <p class="mt-2 text-xs font-bold text-[var(--muted)]">🔒 Acesso privado imediato • 7 dias de garantia</p>
+      </div>
+      <div id="delayedHeroSlot"></div>
+
+      <!-- ==================== O PADRÃO: COBRANÇA E FUGA VS DIVÓRCIO EMOCIONAL ==================== -->
+      <section id="comparativoSection" class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+        <div class="mb-8 max-w-2xl mx-auto text-center">
+          <p class="text-xs font-black tracking-[0.2em] text-[#E85D5A] uppercase mb-2">NÃO É FALTA DE AMOR • É UM PADRÃO DE DEFESA</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#3D211D]">Quando vocês dois se amam, mas vão se machucando</h2>
+          <p class="mt-3 text-sm sm:text-base text-[var(--muted)] font-semibold">Você se sente sozinha e cobra mais. Ele se sente cobrado e se fecha mais. O cérebro de vocês aprendeu a se proteger um do outro em vez de se acolher.</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="rounded-3xl border border-[#F2C6C4] bg-[#FFF5F5] p-6 sm:p-8">
+            <p class="text-xs font-black uppercase tracking-wider text-[#B84A47]">NO NAMORO • CICLO DA COBRANÇA E FUGA</p>
+            <h3 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#3D211D]">Quanto mais você puxa, mais ele foge</h3>
+            <ul class="mt-5 space-y-3.5 text-sm sm:text-base text-[var(--muted)] font-semibold">
+              <li class="flex items-start gap-3">
+                <span class="text-[#E85D5A] font-black text-base">✕</span>
+                <span>Você manda mensagem e fica olhando se ele visualizou</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-[#E85D5A] font-black text-base">✕</span>
+                <span>Você tenta conversar, mas no momento da raiva sai como cobrança</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-[#E85D5A] font-black text-base">✕</span>
+                <span>No casamento, vira o <strong>Divórcio Emocional</strong>: moram juntos como dois colegas de quarto</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-[#E85D5A] font-black text-base">✕</span>
+                <span>Sem bom dia de verdade, sem toque, sem "como foi o seu dia"</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl border-2 border-[#E85D5A]/45 bg-white p-6 sm:p-8 shadow-xl shadow-[#E85D5A]/10 relative overflow-hidden">
+            <p class="text-xs font-black uppercase tracking-wider text-[#E85D5A]">♥ NA RECONECÇÃO • AS NOVAS REGRAS DO JOGO</p>
+            <h3 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#3D211D]">Quando você muda o padrão, a casa inteira muda</h3>
+            <ul class="mt-5 space-y-3.5 text-sm sm:text-base text-[#3D211D] font-bold">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-[#E85D5A] mt-1"></i>
+                <span>Você não precisa mudar ele nem esperar que ele queira mudar primeiro</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-[#E85D5A] mt-1"></i>
+                <span>Começa 100% em silêncio no seu celular, sem precisar contar para ninguém</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-[#E85D5A] mt-1"></i>
+                <span>Um passo por dia, apenas <strong>10 minutos por dia por 7 dias</strong></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-[#E85D5A] mt-1"></i>
+                <span>Voltam a ser o lugar seguro um do outro antes que o silêncio vença</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== AS 3 REGRAS DO NOVO JOGO ==================== -->
+      <section id="instalacaoSection" class="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+        <div class="soft-card rounded-[28px] p-6 sm:p-10">
+          <div class="max-w-2xl mx-auto text-center mb-8">
+            <p class="text-xs font-black tracking-[0.2em] text-[#E85D5A] uppercase mb-2">O NOVO JOGO TEM SÓ 3 REGRAS</p>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#3D211D]">Quando você muda essas 3 regras, o padrão inteiro quebra</h2>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl bg-[#FFF7F1] border border-[var(--line)] p-5">
+              <div class="text-2xl mb-2">⏸️</div>
+              <h3 class="font-extrabold text-[#3D211D] text-base">1ª Regra: Sua Reação</h3>
+              <p class="mt-1.5 text-sm text-[var(--muted)] font-semibold">É ela que decide se uma conversa vira conexão ou vira briga. Descubra como responder sem reagir e mudar a noite inteira em 10 minutos.</p>
+            </div>
+            <div class="rounded-2xl bg-[#FFF7F1] border border-[var(--line)] p-5">
+              <div class="text-2xl mb-2">💬</div>
+              <h3 class="font-extrabold text-[#3D211D] text-base">2ª Regra: Sua Fala</h3>
+              <p class="mt-1.5 text-sm text-[var(--muted)] font-semibold">Existe uma frase específica que faz ele parar de se defender e começar a escutar. Não é cobrança nem ameaça — é uma frase que desarma.</p>
+            </div>
+            <div class="rounded-2xl bg-[#FFF7F1] border border-[var(--line)] p-5">
+              <div class="text-2xl mb-2">🕯️</div>
+              <h3 class="font-extrabold text-[#3D211D] text-base">3ª Regra: A Reconexão</h3>
+              <p class="mt-1.5 text-sm text-[var(--muted)] font-semibold">Um ritual de 10 minutos, sem celular, sem cobrança e sem falar de problema, para voltarem a se olhar como homem e mulher.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== O QUE É O MÉTODO RECONECÇÃO (APP NO CELULAR) ==================== -->
+      <section id="oQueEMetodoSection" class="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+        <div class="soft-card rounded-[32px] p-6 sm:p-10 bg-gradient-to-b from-white via-[#FFFBF7] to-[#FFF5EE] overflow-hidden">
+          <!-- Cabeçalho explicativo -->
+          <div class="max-w-3xl mx-auto text-center mb-10">
+            <span class="inline-flex items-center gap-2 rounded-full bg-[#FFEDE7] border border-[#F5C8B8] px-4 py-1.5 text-[11px] font-black tracking-[0.18em] text-[#A84A45] uppercase mb-3">
+              📱 O QUE É O MÉTODO RECONECÇÃO NA PRÁTICA
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#3D211D] leading-tight">
+              Um aplicativo privado no seu celular que guia você <span class="text-[#E85D5A]">passo a passo, 10 minutos por dia</span>
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-[var(--muted)] font-semibold leading-relaxed">
+              Não é um curso longo e cansativo que você abandona no segundo dia. O <strong>Método Reconecção</strong> é um aplicativo prático, discreto e 100% sigiloso que você abre no celular em silêncio — sem ele saber, sem precisar de terapia de casal — e segue um passo simples por dia para quebrar as brigas e o silêncio.
+            </p>
+          </div>
+
+          <!-- Grid Visual: Mulher com Celular + Mockup do App na Tela -->
+          <div class="grid gap-8 lg:grid-cols-12 items-center">
+            <!-- Coluna Esquerda: Foto da Mulher + Mockup de Celular -->
+            <div class="lg:col-span-6 space-y-5">
+              <div class="relative rounded-[28px] overflow-hidden border-2 border-[#F2DDD3] shadow-xl">
+                <img src="/images/reconexao-mulher-celular.jpg" alt="Mulher usando o aplicativo Método Reconecção no celular em casa" class="w-full h-[260px] sm:h-[310px] object-cover object-center" loading="lazy">
+                <div class="absolute bottom-3 left-3 right-3 rounded-2xl bg-[#3D211D]/85 backdrop-blur-md px-4 py-3 text-white flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-[#FFD6C9]">100% EM SILÊNCIO NO SEU CELULAR</p>
+                    <p class="text-xs sm:text-sm font-bold leading-snug">Você abre no seu tempo, ninguém fica sabendo — nem ele, nem sua família.</p>
+                  </div>
+                  <span class="shrink-0 grid h-9 w-9 place-items-center rounded-xl bg-[#E85D5A] text-white text-sm">🔒</span>
+                </div>
+              </div>
+
+              <!-- Mockup realista do celular mostrando as funções reais do App -->
+              <div class="mx-auto max-w-[330px] rounded-[36px] border-[6px] border-[#3D211D] bg-[#FFF8F0] p-3.5 shadow-2xl relative">
+                <div class="mx-auto mb-2.5 h-1.5 w-16 rounded-full bg-[#3D211D]/20"></div>
+                <div class="rounded-[24px] bg-white border border-[#EFE0D2] p-3.5 space-y-3">
+                  <!-- Topbar simulada do App -->
+                  <div class="flex items-center justify-between border-b border-[#F3E5D8] pb-2.5">
+                    <div class="flex items-center gap-2">
+                      <span class="grid h-7 w-7 place-items-center rounded-full bg-[#2F4A3C] text-white font-display text-xs font-bold">R</span>
+                      <div>
+                        <p class="text-[11px] font-black text-[#2F4A3C] leading-none">MÉTODO RECONEXÃO</p>
+                        <p class="text-[9px] font-bold text-[#8B7D71]">Dia 1 de 7 • Passo a Passo</p>
+                      </div>
+                    </div>
+                    <span class="rounded-full bg-[#E7F0E9] px-2 py-0.5 text-[9px] font-black text-[#2F4A3C]">🔒 Discreto</span>
+                  </div>
+
+                  <!-- Barra de progresso diária -->
+                  <div>
+                    <div class="flex justify-between text-[10px] font-black text-[#5D5148] mb-1">
+                      <span>Progresso de hoje</span>
+                      <span class="text-[#C96F4A]">Manhã → Tarde → Noite</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-[#F0E4D6] overflow-hidden">
+                      <div class="h-full w-1/3 rounded-full bg-[#2F4A3C]"></div>
+                    </div>
+                  </div>
+
+                  <!-- Etapas reais na tela do celular -->
+                  <div class="space-y-2">
+                    <div class="rounded-xl border-2 border-[#C96F4A] bg-[#FFF8F0] p-2.5 flex items-center justify-between gap-2">
+                      <div>
+                        <p class="text-[9px] font-black uppercase text-[#C96F4A]">☀️ Manhã • Liberado</p>
+                        <p class="text-xs font-extrabold text-[#2F2A24]">A Pausa de 10 Segundos</p>
+                      </div>
+                      <span class="rounded-full bg-[#C96F4A] px-2.5 py-1 text-[9px] font-black text-white">Começar →</span>
+                    </div>
+                    <div class="rounded-xl border border-[#EFE0D2] bg-[#FAF6F1] p-2.5 flex items-center justify-between gap-2 opacity-80">
+                      <div>
+                        <p class="text-[9px] font-black uppercase text-[#8B7D71]">🌤️ Tarde • Prática</p>
+                        <p class="text-xs font-bold text-[#5D5148]">A Frase que Desarma</p>
+                      </div>
+                      <span class="text-[10px] font-black text-[#8B7D71]">🔒</span>
+                    </div>
+                    <div class="rounded-xl border border-[#EFE0D2] bg-[#FAF6F1] p-2.5 flex items-center justify-between gap-2 opacity-80">
+                      <div>
+                        <p class="text-[9px] font-black uppercase text-[#8B7D71]">🌙 Noite • Reconexão</p>
+                        <p class="text-xs font-bold text-[#5D5148]">Ritual 10 min + Instrução do Dia</p>
+                      </div>
+                      <span class="text-[10px] font-black text-[#8B7D71]">🔒</span>
+                    </div>
+                  </div>
+
+                  <!-- Botão SOS dentro da tela -->
+                  <div class="rounded-xl bg-[#FFF0EA] border border-[#F5C8B8] px-3 py-2 flex items-center justify-between">
+                    <span class="text-[10px] font-black text-[#A84A45]">🆘 SOS Emocional (Antes de reagir)</span>
+                    <span class="text-[10px] font-black text-[#E85D5A]">Abrir</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coluna Direita: Tudo o que você recebe dentro do App -->
+            <div class="lg:col-span-6 space-y-4">
+              <p class="text-xs font-black uppercase tracking-[0.18em] text-[#E85D5A]">O QUE VOCÊ ENCONTRA DENTRO DO APP</p>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-[#3D211D] leading-snug">
+                Cada tela foi criada para te ajudar na hora exata em que o silêncio ou a briga aperta
+              </h3>
+
+              <div class="grid gap-3.5 sm:grid-cols-2">
+                <div class="rounded-2xl bg-white border border-[var(--line)] p-4 shadow-sm">
+                  <div class="text-xl mb-1.5">📅</div>
+                  <h4 class="font-extrabold text-sm text-[#3D211D]">Jornada Passo a Passo (7 e 21 Dias)</h4>
+                  <p class="mt-1 text-xs text-[var(--muted)] font-semibold leading-relaxed">Um dia libera por vez, na ordem certa (Manhã, Tarde e Noite), sem sobrecarga e sem pular etapas.</p>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-[var(--line)] p-4 shadow-sm">
+                  <div class="text-xl mb-1.5">🎮</div>
+                  <h4 class="font-extrabold text-sm text-[#3D211D]">Práticas Rápidas + Instrução do Dia</h4>
+                  <p class="mt-1 text-xs text-[var(--muted)] font-semibold leading-relaxed">Treinos interativos de 2 minutos que ensaiam sua resposta antes da conversa real e entregam uma instrução prática para hoje.</p>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-[var(--line)] p-4 shadow-sm">
+                  <div class="text-xl mb-1.5">💬</div>
+                  <h4 class="font-extrabold text-sm text-[#3D211D]">Frases Prontas que Desarmam</h4>
+                  <p class="mt-1 text-xs text-[var(--muted)] font-semibold leading-relaxed">Scripts exatos para falar o que você sente sem parecer cobrança — fazendo ele parar de se defender e voltar a te escutar.</p>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-[var(--line)] p-4 shadow-sm">
+                  <div class="text-xl mb-1.5">🕯️</div>
+                  <h4 class="font-extrabold text-sm text-[#3D211D]">Ritual de 10 Minutos</h4>
+                  <p class="mt-1 text-xs text-[var(--muted)] font-semibold leading-relaxed">O passo a passo leve, sem celular e sem DR, para reacender o olhar de homem e mulher dentro de casa.</p>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-[var(--line)] p-4 shadow-sm">
+                  <div class="text-xl mb-1.5">🆘</div>
+                  <h4 class="font-extrabold text-sm text-[#3D211D]">Botão SOS Emocional</h4>
+                  <p class="mt-1 text-xs text-[var(--muted)] font-semibold leading-relaxed">Apoio imediato para crises de raiva, vontade de chorar ou impulso de mandar mensagem cobrando.</p>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-[var(--line)] p-4 shadow-sm">
+                  <div class="text-xl mb-1.5">🔒</div>
+                  <h4 class="font-extrabold text-sm text-[#3D211D]">Modo Discreto &amp; Assistente Privada</h4>
+                  <p class="mt-1 text-xs text-[var(--muted)] font-semibold leading-relaxed">Botão de saída rápida, nome discreto no celular e assistente interna 100% sigilosa para orientar você a qualquer hora.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== OFFER SECTION (#oferta) ==================== -->
+      <section id="oferta" class="mx-auto max-w-4xl scroll-mt-24 px-4 pb-14 sm:px-6 sm:pb-18">
+        <div class="relative overflow-hidden rounded-[32px] border-2 border-[#E85D5A]/50 bg-white p-6 text-center sm:p-12 shadow-2xl coral-shadow">
+          <div class="inline-flex items-center gap-2 rounded-full bg-[#FFEDE7] border border-[#F5C8B8] px-4 py-1.5 text-xs font-black text-[#A84A45] uppercase mb-4">
+            <span>♥</span> CONDIÇÃO ESPECIAL DO MÉTODO RECONEXÃO
+          </div>
+
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-[#3D211D]">Comece seu plano hoje</h2>
+          <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-[var(--muted)] font-semibold">
+            Acesso imediato e 100% privado no seu celular para quebrar o ciclo e voltar a se sentir enxergada na relação.
+          </p>
+
+          <!-- Dynamic Price Display -->
+          <div class="mt-7 flex items-baseline justify-center gap-2">
+            <span class="text-2xl font-black text-[#E85D5A]">R$</span>
+            <span id="dynOfferPrice" class="font-display text-6xl text-[#E85D5A] sm:text-7xl font-bold">197</span>
+            <span id="dynOfferPeriod" class="pb-2 font-black text-[#3D211D] text-lg">único</span>
+          </div>
+
+          <p id="dynOfferMaintenance" class="text-sm sm:text-base font-bold text-[#5D2E26] mt-1">Acesso completo imediato</p>
+          <p class="mt-1.5 text-xs sm:text-sm text-[var(--muted)] font-semibold">🔒 Pagamento seguro • 7 dias de garantia incondicional</p>
+
+          <!-- CTA Button -->
+          <div class="mt-7">
+            <a id="btnCheckoutOffer" href="#" target="_blank" onclick="trackCheckoutClick()" class="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#E85D5A] to-[#F2796B] px-10 py-4.5 py-4 text-center text-base sm:text-lg font-black text-white coral-shadow transition hover:brightness-105 active:scale-[.98]">
+              <span id="dynOfferButtonText">QUERO MEU PLANO AGORA</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- Order Bump Toggle Box -->
+          <div id="orderBumpContainer" class="mx-auto mt-7 max-w-xl">
+            <div onclick="toggleOrderBump()" class="flex items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[#FFF7F1] p-4 text-left cursor-pointer hover:border-[#E85D5A]/60 transition">
+              <div>
+                <span id="dynBumpBadge" class="block text-[11px] font-black text-[#E85D5A] uppercase">COMPLEMENTO OPCIONAL</span>
+                <span id="dynBumpTitle" class="mt-1 block font-extrabold text-[#3D211D] text-sm sm:text-base">Guia de Conversas Difíceis sem Brigas</span>
+                <span id="dynBumpDesc" class="mt-0.5 block text-xs text-[var(--muted)] font-semibold">Adicione ao seu pedido com condição especial.</span>
+              </div>
+
+              <div class="grid h-6 w-11 shrink-0 place-items-center rounded-full bg-[#E8C6B8] transition" id="bumpSwitchTrack">
+                <span class="block h-5 w-5 rounded-full bg-white shadow transition -translate-x-2.5" id="bumpSwitchThumb"></span>
+              </div>
+            </div>
+
+            <p id="bumpSelectedNotice" class="hidden mt-3 text-xs sm:text-sm font-extrabold text-[#E85D5A]">
+              ✓ Complemento selecionado no seu pedido!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7 DAYS GUARANTEE ==================== -->
+      <section id="garantiaSection" class="mx-auto max-w-4xl px-4 pb-12 sm:px-6 sm:pb-16">
+        <div class="soft-card flex flex-col items-center rounded-[28px] p-6 text-center sm:p-10 bg-[#FFF5EF]">
+          <div class="grid h-14 w-14 place-items-center rounded-full bg-[#FFEDE7] text-[#E85D5A] text-2xl mb-3">
+            <i class="fa-solid fa-shield-heart"></i>
+          </div>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#3D211D]">7 dias de garantia incondicional</h2>
+          <p class="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-[var(--muted)] font-semibold">
+            Experimente com total tranquilidade. Se você sentir que o Método Reconexão não é para o seu momento, devolvemos <strong class="text-[#3D211D]">100% do seu investimento</strong> sem perguntas.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== FAQ ACCORDION ==================== -->
+      <section id="faq" class="mx-auto max-w-5xl scroll-mt-28 px-4 pb-16 sm:px-6 sm:pb-20">
+        <div class="max-w-2xl mx-auto text-center mb-8">
+          <p class="text-xs font-black tracking-[0.2em] text-[#E85D5A] uppercase mb-2">DÚVIDAS FREQUENTES</p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#3D211D]">Perguntas que você pode estar se fazendo</h2>
+        </div>
+        <div id="faqAccordionContainer" class="space-y-3 max-w-3xl mx-auto">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- ==================== FINAL CTA BANNER (AS DUAS ESCOLHAS) ==================== -->
+      <section id="finalCtaSection" class="border-t border-[var(--line)] bg-[#FFF5EF]">
+        <div class="mx-auto max-w-3xl px-4 py-14 text-center sm:px-6 sm:py-20">
+          <span class="text-3xl mb-3 block">♥</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#3D211D] leading-tight">
+            Agora você só tem duas escolhas: esperar ele mudar sozinho ou mudar as regras do jogo hoje, em silêncio.
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-[var(--muted)] font-semibold">
+            7 dias • 10 minutos por dia no seu celular • Ninguém fica sabendo • 7 dias de garantia
+          </p>
+          <div class="mt-7 flex justify-center">
+            <a href="#oferta" onclick="trackCheckoutClick()" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#E85D5A] to-[#F2796B] px-10 py-4 text-center text-base font-black text-white coral-shadow transition hover:brightness-105">
+              <span>ACESSAR MEU PLANO AGORA</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="dynFooter" style="display: none;" class="border-t border-[var(--line)] bg-[#FFFBF7] px-4 py-8 text-center text-xs text-[var(--muted)] font-semibold sm:px-6">
+    <p id="dynFooterCopyright">© Método Reconexão • Todos os direitos reservados • 100% privado.</p>
+  </footer>
+
+  <!-- ==================== DYNAMIC BODY PIXELS ==================== -->
+  <div id="dynamicBodyPixels"></div>
+
+  <script>
+    // Dynamic Config Injection from SSR / API
+    let publicConfig = window.__INITIAL_CONFIG__ || {};
+    let orderBumpSelected = false;
+
+    // ==================== FUNNEL JOURNEY & BEHAVIORAL TELEMETRY ====================
+    const urlParams = new URLSearchParams(window.location.search);
+    let funnelSid = urlParams.get('sid') || '';
+    let funnelLid = urlParams.get('lid') || '';
+    try {
+      if (funnelSid) localStorage.setItem('appmake_sid', funnelSid);
+      else funnelSid = localStorage.getItem('appmake_sid') || ('sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8));
+      localStorage.setItem('appmake_sid', funnelSid);
+      if (funnelLid) localStorage.setItem('appmake_lid', funnelLid);
+      else funnelLid = localStorage.getItem('appmake_lid') || '';
+    } catch (e) {
+      if (!funnelSid) funnelSid = 'sess_' + Date.now();
+    }
+
+    let maxVslPercentTracked = 0;
+    let maxVslSecondsTracked = 0;
+    let lastVslMilestone = 0;
+    let ytVslPlayer = null;
+    let ytPollTimer = null;
+
+    // Granular Behavioral Telemetry State (Synced with backend /api/funnel/track)
+    const salesPageTelemetry = {
+      activeSeconds: 0,
+      maxScrollPercent: 0,
+      sectionsViewed: new Set(),
+      clickedElements: [],
+      vslExitSecond: null,
+      vslExitPercent: null,
+      vslCompleted: false,
+      vslPaused: false,
+      pitchRevealed: false
+    };
+
+    const SECTION_LABELS = {
+      heroSection: 'Hero / Abertura',
+      vslSection: 'Vídeo VSL',
+      comparativoSection: 'Ciclo Antigo vs Reconexão',
+      instalacaoSection: 'Pilares do Método',
+      oferta: 'Oferta & Preço',
+      garantiaSection: 'Garantia 7 Dias',
+      faq: 'Perguntas Frequentes (FAQ)',
+      finalCtaSection: 'Chamada Final'
+    };
+
+    function recordTelemetryClick(label, action) {
+      const entry = { label, action: action || 'click', at: new Date().toISOString() };
+      if (!salesPageTelemetry.clickedElements.some(x => x.label === label)) {
+        salesPageTelemetry.clickedElements.push(entry);
+      }
+    }
+
+    function getCurrentTelemetryPayload(extra = {}) {
+      return {
+        sessionId: funnelSid,
+        leadId: funnelLid || undefined,
+        pageSlug: (publicConfig.pageInfo && publicConfig.pageInfo.slug) || 'reconexao',
+        timeOnPageSeconds: salesPageTelemetry.activeSeconds,
+        scrollMaxPercent: salesPageTelemetry.maxScrollPercent,
+        sectionsViewed: Array.from(salesPageTelemetry.sectionsViewed),
+        clickedElements: salesPageTelemetry.clickedElements.slice(-20),
+        vslExitSecond: salesPageTelemetry.vslExitSecond,
+        vslExitPercent: salesPageTelemetry.vslExitPercent,
+        vslCompleted: salesPageTelemetry.vslCompleted,
+        vslPaused: salesPageTelemetry.vslPaused,
+        pitchRevealed: !!(salesPageTelemetry.pitchRevealed || (document.getElementById('vslDelayedContent') && document.getElementById('vslDelayedContent').style.display !== 'none')),
+        ...extra
+      };
+    }
+
+    // Active engagement timer (pauses if user switches tab)
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        salesPageTelemetry.activeSeconds++;
+      }
+    }, 1000);
+
+    // Scroll depth & sections observer
+    let scrollTick = null;
+    window.addEventListener('scroll', () => {
+      if (scrollTick) return;
+      scrollTick = setTimeout(() => {
+        scrollTick = null;
+        const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / docH) * 100)));
+        if (pct > salesPageTelemetry.maxScrollPercent) {
+          salesPageTelemetry.maxScrollPercent = pct;
+        }
+      }, 250);
+    }, { passive: true });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (en.isIntersecting && en.target.id && SECTION_LABELS[en.target.id]) {
+              salesPageTelemetry.sectionsViewed.add(SECTION_LABELS[en.target.id]);
+            }
+          });
+        }, { threshold: 0.2 });
+        Object.keys(SECTION_LABELS).forEach(id => {
+          const el = document.getElementById(id);
+          if (el) obs.observe(el);
+        });
+      }
+    });
+
+    function flushTelemetry(detail, extra = {}, useBeacon = false) {
+      const currentStep = salesPageTelemetry.vslExitSecond !== null || maxVslPercentTracked > 0 ? 'vsl_play' : 'sales_page_view';
+      sendFunnelTrack(currentStep, {
+        detail: detail || 'Atualização de comportamento',
+        vslPercent: maxVslPercentTracked,
+        vslSeconds: maxVslSecondsTracked,
+        ...extra
+      }, useBeacon);
+    }
+
+    // Periodic heartbeat every 15s
+    setInterval(() => {
+      if (document.visibilityState === 'visible' && (salesPageTelemetry.activeSeconds >= 10 || maxVslSecondsTracked > 0)) {
+        flushTelemetry('Engajamento contínuo na página');
+      }
+    }, 15000);
+
+    function sendFunnelTrack(step, extra = {}, useBeacon = false) {
+      const payload = getCurrentTelemetryPayload({ step, ...extra });
+      if (useBeacon && navigator.sendBeacon) {
+        try {
+          const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+          navigator.sendBeacon('/api/funnel/track', blob);
+          return;
+        } catch (e) {}
+      }
+      fetch('/api/funnel/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify(payload)
+      })
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.leadId) {
+          funnelLid = d.leadId;
+          try { localStorage.setItem('appmake_lid', funnelLid); } catch (e) {}
+        }
+      })
+      .catch(() => {});
+    }
+
+    // Track sales page arrival immediately
+    sendFunnelTrack('sales_page_view', {
+      name: urlParams.get('name') || undefined,
+      whatsapp: urlParams.get('phone') || undefined
+    });
+
+    async function loadPublicData() {
+      try {
+        if (window.__INITIAL_CONFIG__ && window.__INITIAL_CONFIG__.settings) {
+          publicConfig = window.__INITIAL_CONFIG__;
+          renderPublicPage();
+          injectTrackingScripts();
+          trackMetric('page_view');
+          return;
+        }
+        const slug = window.location.pathname.replace(/^\/p\//, '').replace(/^\//, '').trim() || 'reconexao';
+        const res = await fetch('/api/public-config?slug=' + encodeURIComponent(slug));
+        publicConfig = await res.json();
+        renderPublicPage();
+        injectTrackingScripts();
+        trackMetric('page_view');
+      } catch (err) {
+        console.error('Error loading public config:', err);
+      }
+    }
+
+    function applyVslAspect(aspect) {
+      const vslBox = document.getElementById('vslContainer');
+      const notch = document.getElementById('vslPhoneNotch');
+      const bar = document.getElementById('vslPhoneHomeBar');
+      if (!vslBox) return;
+
+      if (aspect === '16:9') {
+        vslBox.className = 'relative aspect-video w-full max-w-4xl mx-auto rounded-2xl overflow-hidden border border-[var(--line)] bg-[#1a0f0e] shadow-2xl group cursor-pointer transition-all duration-300';
+        if (notch) notch.classList.add('hidden');
+        if (bar) bar.classList.add('hidden');
+      } else if (aspect === '4:5') {
+        vslBox.className = 'relative aspect-[4/5] w-full max-w-[380px] sm:max-w-[430px] mx-auto rounded-[28px] overflow-hidden border-2 border-[#E85D5A]/45 bg-[#1a0f0e] shadow-[0_20px_50px_rgba(232,93,90,0.22)] group cursor-pointer transition-all duration-300';
+        if (notch) notch.classList.add('hidden');
+        if (bar) bar.classList.add('hidden');
+      } else {
+        vslBox.className = 'relative aspect-[9/16] w-full max-w-[310px] sm:max-w-[340px] mx-auto rounded-[36px] overflow-hidden border-4 border-[#E85D5A]/45 bg-[#1a0f0e] shadow-[0_20px_50px_rgba(232,93,90,0.22)] group cursor-pointer transition-all duration-300';
+        if (notch) notch.classList.remove('hidden');
+        if (bar) bar.classList.remove('hidden');
+      }
+    }
+
+    function renderPublicPage() {
+      const s = publicConfig.settings || {};
+      const v = publicConfig.vsl || {};
+      const p = (publicConfig.plans && publicConfig.plans[0]) || {};
+      const ob = publicConfig.orderBump || {};
+
+      const setText = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+      const setHtml = (id, val) => { const el = document.getElementById(id); if (el && val) el.innerHTML = val; };
+      setText('dynBrandPrefix', s.brandPrefix);
+      setText('dynBrandSuffix', s.brandSuffix);
+      setText('dynAnnouncementBar', s.announcementBar);
+      setText('dynHeroBadge', s.heroBadge);
+      if (s.heroTitle) setHtml('dynHeroTitle', s.heroTitle.replace(/padrão invisível/gi, '<span class="text-[#E85D5A]">padrão invisível</span>'));
+      setHtml('dynHeroSubtitle', s.heroSubtitle);
+      setText('dynStat1Value', s.stat1Value);
+      setText('dynStat1Label', s.stat1Label);
+      setText('dynStat2Value', s.stat2Value);
+      setText('dynStat2Label', s.stat2Label);
+      setText('dynStat3Value', s.stat3Value);
+      setText('dynStat3Label', s.stat3Label);
+      setText('dynFooterCopyright', s.footerCopyright);
+
+      if (v.badge) setText('dynVslBadge', v.badge);
+      if (v.title) setText('dynVslTitle', v.title);
+      if (v.description) setText('dynVslDescription', v.description);
+      if (v.durationLabel) setText('dynVslDuration', v.durationLabel);
+
+      const posterWrapper = document.getElementById('vslPosterWrapper');
+      const videoFit = (v.videoFitting === 'cover') ? 'object-cover' : 'object-contain';
+      if (v.posterImage && posterWrapper) {
+        posterWrapper.innerHTML = `<img id="dynVslPoster" src="${v.posterImage}" class="h-full w-full ${videoFit} bg-[#1a0f0e] opacity-85 group-hover:scale-105 transition duration-500">`;
+      } else if (v.videoType === 'upload' && v.uploadedVideoUrl && posterWrapper) {
+        posterWrapper.innerHTML = `<video src="${v.uploadedVideoUrl}#t=0.001" preload="metadata" muted playsinline class="h-full w-full ${videoFit} bg-[#1a0f0e] opacity-85 pointer-events-none group-hover:scale-105 transition duration-500"></video>`;
+      }
+
+      applyVslAspect(v.aspectRatio || '9:16');
+      initPitchDelay();
+
+      const topCtaWrap = document.getElementById('vslTopCtaWrapper');
+      if (topCtaWrap) {
+        if (v.hideTopButton) topCtaWrap.classList.add('hidden');
+        else topCtaWrap.classList.remove('hidden');
+      }
+
+      if (p.price) setText('dynOfferPrice', p.price);
+      if (p.period) setText('dynOfferPeriod', p.period);
+      if (p.maintenance) setText('dynOfferMaintenance', p.maintenance);
+      if (p.buttonText) {
+        setText('dynOfferButtonText', p.buttonText);
+        setText('dynOfferButtonTextTop', p.buttonText);
+      }
+      updateOfferCheckoutLink();
+
+      const obBox = document.getElementById('orderBumpContainer');
+      if (obBox) {
+        if (ob && ob.active) {
+          obBox.classList.remove('hidden');
+        } else {
+          obBox.classList.add('hidden');
+          orderBumpSelected = false;
+        }
+      }
+      if (ob.badge) setText('dynBumpBadge', ob.badge);
+      if (ob.title) setText('dynBumpTitle', ob.title);
+      if (ob.description) setText('dynBumpDesc', ob.description);
+
+      renderFaq();
+    }
+
+    // Pitch Delay Logic
+    let delayTimerId = null;
+    let pitchDelayTriggered = false;
+    let testCountdownInterval = null;
+
+    function initPitchDelay() {
+      const v = publicConfig.vsl || {};
+      const delayedContainer = document.getElementById('vslDelayedContent');
+      const footerEl = document.getElementById('dynFooter');
+      const delayedHeroSlot = document.getElementById('delayedHeroSlot');
+      if (!delayedContainer) return;
+
+      const isTestMode = urlParams.has('test_delay') || urlParams.has('reset') || urlParams.has('teste');
+      const bypassDelay = urlParams.get('delay') === 'off' || urlParams.get('pitch') === 'true' || urlParams.get('preview') === '1';
+      const slug = (publicConfig.pageInfo && publicConfig.pageInfo.slug) || 'reconexao';
+      const pageKey = 'pitch_revealed_' + slug;
+
+      if (!v.delayEnabled || bypassDelay) {
+        document.documentElement.classList.remove('pitch-delay-active');
+        revealDelayedContent(false);
+        return;
+      }
+
+      const isWatched = !isTestMode && v.delayRememberVisitor !== false && (localStorage.getItem(pageKey) === 'true' || document.cookie.indexOf(pageKey + '=true') !== -1);
+      if (isWatched) {
+        document.documentElement.classList.remove('pitch-delay-active');
+        revealDelayedContent(false);
+        return;
+      }
+
+      const heroSection = document.getElementById('heroSection');
+      if (heroSection && delayedHeroSlot && !delayedHeroSlot.contains(heroSection)) {
+        delayedHeroSlot.appendChild(heroSection);
+      }
+
+      document.documentElement.classList.add('pitch-delay-active');
+      delayedContainer.style.display = 'none';
+      if (footerEl) footerEl.style.display = 'none';
+
+      const totalSeconds = ((parseInt(v.delayMinutes) || 0) * 60) + (parseInt(v.delaySeconds) || 0);
+      const effectiveSeconds = totalSeconds > 0 ? totalSeconds : 10;
+
+      if (isTestMode) {
+        const badge = document.getElementById('testDelayBadge');
+        const cdEl = document.getElementById('testDelayCountdown');
+        if (badge) badge.classList.remove('hidden');
+        let rem = effectiveSeconds;
+        const updateCd = () => {
+          if (cdEl) cdEl.textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
+        };
+        updateCd();
+        if (v.delayTrigger !== 'play') {
+          testCountdownInterval = setInterval(() => {
+            rem--;
+            updateCd();
+            if (rem <= 0) clearInterval(testCountdownInterval);
+          }, 1000);
+        }
+      }
+
+      if (v.delayTrigger === 'play') {
+        window._startPitchDelayOnPlay = function() {
+          if (pitchDelayTriggered) return;
+          pitchDelayTriggered = true;
+          if (isTestMode && !testCountdownInterval) {
+            const cdEl = document.getElementById('testDelayCountdown');
+            let rem = effectiveSeconds;
+            testCountdownInterval = setInterval(() => {
+              rem--;
+              if (cdEl) cdEl.textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
+              if (rem <= 0) clearInterval(testCountdownInterval);
+            }, 1000);
+          }
+          delayTimerId = setTimeout(() => revealDelayedContent(true), effectiveSeconds * 1000);
+        };
+      } else {
+        delayTimerId = setTimeout(() => revealDelayedContent(true), effectiveSeconds * 1000);
+      }
+    }
+
+    function revealDelayedContent(saveStorage = true) {
+      if (delayTimerId) clearTimeout(delayTimerId);
+      if (testCountdownInterval) clearInterval(testCountdownInterval);
+      const testBadge = document.getElementById('testDelayBadge');
+      if (testBadge) testBadge.classList.add('hidden');
+      document.documentElement.classList.remove('pitch-delay-active');
+
+      const delayedContainer = document.getElementById('vslDelayedContent');
+      const footerEl = document.getElementById('dynFooter');
+      const heroContainer = document.getElementById('heroContainer');
+      const heroSection = document.getElementById('heroSection');
+      if (heroContainer && heroSection && !heroContainer.contains(heroSection)) {
+        heroContainer.appendChild(heroSection);
+      }
+      if (delayedContainer) {
+        delayedContainer.style.display = 'block';
+        setTimeout(() => {
+          delayedContainer.classList.remove('opacity-0');
+          delayedContainer.classList.add('opacity-100');
+        }, 50);
+      }
+      if (footerEl) footerEl.style.display = 'block';
+
+      if (saveStorage) {
+        try {
+          const slug = (publicConfig.pageInfo && publicConfig.pageInfo.slug) || 'reconexao';
+          localStorage.setItem('pitch_revealed_' + slug, 'true');
+          document.cookie = 'pitch_revealed_' + slug + '=true; path=/; max-age=31536000';
+        } catch (e) {}
+      }
+
+      if (saveStorage && !document.getElementById('pitchUnlockedToast')) {
+        const toast = document.createElement('button');
+        toast.id = 'pitchUnlockedToast';
+        toast.type = 'button';
+        toast.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3.5 rounded-full bg-[#E85D5A] text-white font-black text-sm shadow-2xl shadow-[#E85D5A]/40 animate-bounce';
+        toast.textContent = '👇 Oferta liberada — toque para ver';
+        toast.onclick = () => {
+          const target = document.getElementById('oferta') || document.getElementById('vslDelayedContent');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          toast.remove();
+        };
+        document.body.appendChild(toast);
+        setTimeout(() => { if (toast.parentNode) toast.remove(); }, 20000);
+      }
+
+      salesPageTelemetry.pitchRevealed = true;
+      recordTelemetryClick('Pitch Revelado (Oferta Desbloqueada)', 'pitch_revealed');
+      flushTelemetry('Pitch Revelado');
+    }
+
+    // YouTube IFrame API tracking helper (so even YouTube VSLs report exact second & % on pause/exit!)
+    function attachYouTubeTracking(iframeId) {
+      function initYt() {
+        if (!window.YT || !window.YT.Player) return;
+        try {
+          ytVslPlayer = new window.YT.Player(iframeId, {
+            events: {
+              onStateChange: function(ev) {
+                const dur = ytVslPlayer.getDuration ? (ytVslPlayer.getDuration() || 1) : 1;
+                const cur = ytVslPlayer.getCurrentTime ? (ytVslPlayer.getCurrentTime() || 0) : 0;
+                const sec = Math.round(cur);
+                const pct = Math.min(100, Math.round((cur / dur) * 100));
+                if (sec > maxVslSecondsTracked) maxVslSecondsTracked = sec;
+                if (pct > maxVslPercentTracked) maxVslPercentTracked = pct;
+                salesPageTelemetry.vslExitSecond = sec;
+                salesPageTelemetry.vslExitPercent = pct;
+
+                if (ev.data === 1) { // PLAYING
+                  salesPageTelemetry.vslPaused = false;
+                  if (ytPollTimer) clearInterval(ytPollTimer);
+                  ytPollTimer = setInterval(() => {
+                    if (!ytVslPlayer || typeof ytVslPlayer.getCurrentTime !== 'function') return;
+                    const s = Math.round(ytVslPlayer.getCurrentTime() || 0);
+                    const d = ytVslPlayer.getDuration ? (ytVslPlayer.getDuration() || 1) : 1;
+                    const p = Math.min(100, Math.round((s / d) * 100));
+                    if (s > maxVslSecondsTracked) maxVslSecondsTracked = s;
+                    if (p > maxVslPercentTracked) maxVslPercentTracked = p;
+                    salesPageTelemetry.vslExitSecond = s;
+                    salesPageTelemetry.vslExitPercent = p;
+                    const milestones = [10, 25, 50, 75, 90, 100];
+                    for (const m of milestones) {
+                      if (maxVslPercentTracked >= m && lastVslMilestone < m) {
+                        lastVslMilestone = m;
+                        sendFunnelTrack('vsl_play', { vslPercent: maxVslPercentTracked, vslSeconds: maxVslSecondsTracked });
+                        break;
+                      }
+                    }
+                  }, 1500);
+                } else if (ev.data === 2) { // PAUSED
+                  salesPageTelemetry.vslPaused = true;
+                  const minSec = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+                  recordTelemetryClick(`Pausou VSL no minuto ${minSec} (${pct}%)`, 'vsl_pause');
+                  sendFunnelTrack('vsl_play', {
+                    vslPercent: Math.max(pct, maxVslPercentTracked),
+                    vslSeconds: Math.max(sec, maxVslSecondsTracked),
+                    vslExitSecond: sec,
+                    vslExitPercent: pct,
+                    vslPaused: true,
+                    detail: `Pausou VSL aos ${minSec} (${pct}%)`
+                  });
+                } else if (ev.data === 0) { // ENDED
+                  salesPageTelemetry.vslCompleted = true;
+                  salesPageTelemetry.vslExitPercent = 100;
+                  maxVslPercentTracked = 100;
+                  sendFunnelTrack('vsl_play', {
+                    vslPercent: 100,
+                    vslSeconds: Math.round(dur),
+                    vslExitSecond: Math.round(dur),
+                    vslExitPercent: 100,
+                    vslCompleted: true,
+                    detail: 'Concluiu a VSL inteira (100%)'
+                  });
+                }
+              }
+            }
+          });
+        } catch (e) {}
+      }
+
+      if (window.YT && window.YT.Player) {
+        initYt();
+      } else {
+        window.onYouTubeIframeAPIReady = initYt;
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+    }
+
+    // VSL Play Handler with Mobile, Aspect Ratio & Full Progress/Exit Tracking
+    function handleVslPlay() {
+      const v = publicConfig.vsl || {};
+      const overlay = document.getElementById('vslPlayOverlay');
+      const frame = document.getElementById('vslVideoFrame');
+      if (overlay) overlay.classList.add('hidden');
+      if (frame) frame.classList.remove('hidden');
+
+      if (typeof window._startPitchDelayOnPlay === 'function') {
+        window._startPitchDelayOnPlay();
+      }
+
+      const isMobile = window.innerWidth <= 768;
+      const useMobile = v.mobileDifferentVideo && isMobile && (v.mobileUploadedVideoUrl || v.mobileYoutubeId || v.mobileYoutubeUrl);
+      const videoFit = (v.videoFitting === 'cover') ? 'object-cover' : 'object-contain';
+      const hideProgress = v.hideProgressBar !== false;
+      const progressClass = hideProgress ? 'vsl-no-progress' : '';
+      const controlsListAttr = hideProgress ? 'controlsList="nodownload noplaybackrate nofullscreen"' : 'controlsList="nodownload"';
+
+      let isYt = false;
+      if (useMobile) {
+        if (v.mobileVideoType === 'upload' && v.mobileUploadedVideoUrl) {
+          frame.innerHTML = `<video id="activeVslPlayer" src="${v.mobileUploadedVideoUrl}#t=0.001" controls ${controlsListAttr} autoplay playsinline preload="auto" poster="${v.posterImage || ''}" class="w-full h-full ${videoFit} ${progressClass} bg-black"></video>`;
+        } else {
+          isYt = true;
+          let mYtId = v.mobileYoutubeId;
+          if (!mYtId && v.mobileYoutubeUrl) {
+            const mMatch = v.mobileYoutubeUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
+            if (mMatch) mYtId = mMatch[1];
+          }
+          if (!mYtId) mYtId = v.youtubeId || 'dQw4w9WgXcQ';
+          const ytParams = hideProgress ? 'controls=0&disablekb=1&modestbranding=1' : 'controls=1';
+          frame.innerHTML = `<iframe id="activeYtPlayer" class="w-full h-full" src="https://www.youtube.com/embed/${mYtId}?autoplay=1&rel=0&enablejsapi=1&${ytParams}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+      } else {
+        if (v.videoType === 'upload' && v.uploadedVideoUrl) {
+          frame.innerHTML = `<video id="activeVslPlayer" src="${v.uploadedVideoUrl}#t=0.001" controls ${controlsListAttr} autoplay playsinline preload="auto" poster="${v.posterImage || ''}" class="w-full h-full ${videoFit} ${progressClass} bg-black"></video>`;
+        } else {
+          isYt = true;
+          const ytId = v.youtubeId || 'dQw4w9WgXcQ';
+          const ytParams = hideProgress ? 'controls=0&disablekb=1&modestbranding=1' : 'controls=1';
+          frame.innerHTML = `<iframe id="activeYtPlayer" class="w-full h-full" src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&enablejsapi=1&${ytParams}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+      }
+
+      recordTelemetryClick('Iniciou reprodução da VSL', 'vsl_play');
+      sendFunnelTrack('vsl_play', { vslPercent: Math.max(1, maxVslPercentTracked), vslSeconds: maxVslSecondsTracked });
+
+      if (isYt) {
+        attachYouTubeTracking('activeYtPlayer');
+      }
+
+      const trackedVid = document.getElementById('activeVslPlayer');
+      if (trackedVid) {
+        trackedVid.addEventListener('play', () => {
+          salesPageTelemetry.vslPaused = false;
+        });
+
+        trackedVid.addEventListener('timeupdate', () => {
+          const sec = Math.round(trackedVid.currentTime || 0);
+          if (sec > maxVslSecondsTracked) maxVslSecondsTracked = sec;
+          if (trackedVid.duration && isFinite(trackedVid.duration) && trackedVid.duration > 0) {
+            const pct = Math.min(100, Math.round((trackedVid.currentTime / trackedVid.duration) * 100));
+            if (pct > maxVslPercentTracked) maxVslPercentTracked = pct;
+            salesPageTelemetry.vslExitSecond = sec;
+            salesPageTelemetry.vslExitPercent = pct;
+            const milestones = [10, 25, 50, 75, 90, 100];
+            for (const m of milestones) {
+              if (maxVslPercentTracked >= m && lastVslMilestone < m) {
+                lastVslMilestone = m;
+                sendFunnelTrack('vsl_play', { vslPercent: maxVslPercentTracked, vslSeconds: maxVslSecondsTracked });
+                break;
+              }
+            }
+          }
+        });
+
+        trackedVid.addEventListener('pause', () => {
+          if (trackedVid.ended) return;
+          const sec = Math.round(trackedVid.currentTime || 0);
+          const dur = (trackedVid.duration && isFinite(trackedVid.duration) && trackedVid.duration > 0) ? trackedVid.duration : 1;
+          const pct = Math.min(100, Math.round((sec / dur) * 100));
+          salesPageTelemetry.vslPaused = true;
+          salesPageTelemetry.vslExitSecond = sec;
+          salesPageTelemetry.vslExitPercent = pct;
+          const minSec = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+          recordTelemetryClick(`Pausou VSL no minuto ${minSec} (${pct}%)`, 'vsl_pause');
+          sendFunnelTrack('vsl_play', {
+            vslPercent: Math.max(pct, maxVslPercentTracked),
+            vslSeconds: Math.max(sec, maxVslSecondsTracked),
+            vslExitSecond: sec,
+            vslExitPercent: pct,
+            vslPaused: true,
+            detail: `Pausou VSL aos ${minSec} (${pct}%)`
+          });
+        });
+
+        trackedVid.addEventListener('ended', () => {
+          salesPageTelemetry.vslCompleted = true;
+          salesPageTelemetry.vslExitPercent = 100;
+          maxVslPercentTracked = 100;
+          if (v.delayEnabled && !salesPageTelemetry.pitchRevealed) {
+            revealDelayedContent(true);
+          }
+          recordTelemetryClick('Assistiu 100% da VSL até o final', 'vsl_completed');
+          sendFunnelTrack('vsl_play', {
+            vslPercent: 100,
+            vslSeconds: Math.round(trackedVid.duration || maxVslSecondsTracked),
+            vslExitSecond: Math.round(trackedVid.duration || maxVslSecondsTracked),
+            vslExitPercent: 100,
+            vslCompleted: true,
+            detail: 'Concluiu a VSL inteira (100%)'
+          });
+        });
+
+        if (hideProgress) {
+          let maxTimeWatched = 0;
+          trackedVid.addEventListener('timeupdate', () => {
+            if (!trackedVid.seeking && trackedVid.currentTime > maxTimeWatched) {
+              maxTimeWatched = trackedVid.currentTime;
+            }
+          });
+          trackedVid.addEventListener('seeking', () => {
+            if (trackedVid.currentTime > maxTimeWatched + 1.5) {
+              trackedVid.currentTime = maxTimeWatched;
+            }
+          });
+        }
+      }
+    }
+
+    function renderFaq() {
+      const container = document.getElementById('faqAccordionContainer');
+      if (!container) return;
+      const faqs = publicConfig.faq || [];
+      container.innerHTML = '';
+
+      faqs.forEach((f, idx) => {
+        const div = document.createElement('div');
+        div.className = 'soft-card rounded-2xl overflow-hidden';
+        div.innerHTML = `
+          <button type="button" onclick="toggleFaqItem(${idx})" class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFF7F1] transition cursor-pointer">
+            <span class="font-extrabold text-[#3D211D] text-sm sm:text-base">${f.q}</span>
+            <i id="faqIcon_${idx}" class="fa-solid fa-chevron-down text-[#E85D5A] transition-transform duration-300 text-xs shrink-0"></i>
+          </button>
+          <div id="faqAns_${idx}" class="hidden px-5 pb-5 text-sm text-[var(--muted)] font-semibold leading-relaxed border-t border-[var(--line)] pt-3">
+            ${f.a}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function toggleFaqItem(idx) {
+      const ans = document.getElementById(`faqAns_${idx}`);
+      const icon = document.getElementById(`faqIcon_${idx}`);
+      const faqs = publicConfig.faq || [];
+      const faqItem = faqs[idx] || {};
+      if (ans.classList.contains('hidden')) {
+        ans.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+        const qText = faqItem.q || `FAQ #${idx + 1}`;
+        recordTelemetryClick(`Abriu FAQ: "${qText}"`, 'faq_open');
+        flushTelemetry(`Dúvida FAQ: ${qText}`);
+      } else {
+        ans.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    function toggleOrderBump() {
+      orderBumpSelected = !orderBumpSelected;
+      const track = document.getElementById('bumpSwitchTrack');
+      const thumb = document.getElementById('bumpSwitchThumb');
+      const notice = document.getElementById('bumpSelectedNotice');
+      const priceEl = document.getElementById('dynOfferPrice');
+
+      const plan = (publicConfig.plans && publicConfig.plans[0]) || { price: 197 };
+      const basePrice = parseInt(plan.price) || 197;
+      const bumpPrice = parseInt(publicConfig.orderBump?.price) || 67;
+
+      if (orderBumpSelected) {
+        track.className = 'grid h-6 w-11 shrink-0 place-items-center rounded-full bg-[#E85D5A] transition';
+        thumb.className = 'block h-5 w-5 rounded-full bg-white shadow transition translate-x-2.5';
+        notice.classList.remove('hidden');
+        priceEl.textContent = basePrice + bumpPrice;
+      } else {
+        track.className = 'grid h-6 w-11 shrink-0 place-items-center rounded-full bg-[#E8C6B8] transition';
+        thumb.className = 'block h-5 w-5 rounded-full bg-white shadow transition -translate-x-2.5';
+        notice.classList.add('hidden');
+        priceEl.textContent = basePrice;
+      }
+
+      updateOfferCheckoutLink();
+      recordTelemetryClick(orderBumpSelected ? 'Ativou Order Bump' : 'Desativou Order Bump', 'order_bump');
+      flushTelemetry(orderBumpSelected ? 'Ativou Order Bump' : 'Desativou Order Bump');
+    }
+
+    function updateOfferCheckoutLink() {
+      const plan = (publicConfig.plans && publicConfig.plans[0]) || {};
+      const ob = publicConfig.orderBump || {};
+      const link = (ob.active && orderBumpSelected && ob.checkoutUrl) ? ob.checkoutUrl : (plan.checkoutUrl || '#');
+      const btn = document.getElementById('btnCheckoutOffer');
+      if (btn) btn.href = link;
+      const btnTop = document.getElementById('btnCheckoutTop');
+      if (btnTop) btnTop.href = link;
+    }
+
+    function trackCheckoutClick() {
+      trackMetric('checkout_click');
+      recordTelemetryClick('Clicou no botão de Checkout', 'checkout_click');
+      sendFunnelTrack('checkout_click', {
+        orderBumpSelected: !!orderBumpSelected,
+        vslPercent: maxVslPercentTracked,
+        vslSeconds: maxVslSecondsTracked,
+        vslExitSecond: salesPageTelemetry.vslExitSecond,
+        vslExitPercent: salesPageTelemetry.vslExitPercent,
+        detail: 'Clicou no botão de compra / checkout'
+      }, true);
+      const checkoutEvt = (publicConfig.pixels && publicConfig.pixels.salesCheckoutEvent) || 'InitiateCheckout';
+      if (window.fbq && checkoutEvt !== 'none') fbq('track', checkoutEvt);
+    }
+
+    function captureCurrentVslExitPoint() {
+      const activeVid = document.getElementById('activeVslPlayer');
+      if (activeVid && activeVid.currentTime > 0) {
+        salesPageTelemetry.vslExitSecond = Math.round(activeVid.currentTime);
+        salesPageTelemetry.vslExitPercent = Math.min(100, Math.round((activeVid.currentTime / (activeVid.duration || 1)) * 100));
+        return;
+      }
+      if (ytVslPlayer && typeof ytVslPlayer.getCurrentTime === 'function') {
+        const cur = ytVslPlayer.getCurrentTime() || 0;
+        const dur = ytVslPlayer.getDuration ? (ytVslPlayer.getDuration() || 1) : 1;
+        if (cur > 0) {
+          salesPageTelemetry.vslExitSecond = Math.round(cur);
+          salesPageTelemetry.vslExitPercent = Math.min(100, Math.round((cur / dur) * 100));
+        }
+      }
+    }
+
+    document.addEventListener('visibilitychange', function() {
+      captureCurrentVslExitPoint();
+      if (document.visibilityState === 'hidden') {
+        flushTelemetry('Aba minimizada / saída em segundo plano', {}, true);
+      }
+    });
+
+    window.addEventListener('pagehide', function() {
+      captureCurrentVslExitPoint();
+      flushTelemetry('Visitante saiu da página de vendas', {}, true);
+    });
+
+    window.addEventListener('beforeunload', function() {
+      captureCurrentVslExitPoint();
+      flushTelemetry('Visitante fechou a página de vendas', {}, true);
+    });
+
+    async function trackMetric(type) {
+      try {
+        fetch('/api/metrics/track', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type })
+        });
+      } catch (e) {}
+    }
+
+    function injectTrackingScripts() {
+      const px = publicConfig.pixels || {};
+      if (px.facebookPixelId) {
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', px.facebookPixelId);
+        fbq('track', 'PageView');
+      }
+      if (px.googleAnalyticsId) {
+        const gaScript = document.createElement('script');
+        gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${px.googleAnalyticsId}`;
+        gaScript.async = true;
+        document.head.appendChild(gaScript);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', px.googleAnalyticsId);
+      }
+      if (px.tiktokPixelId) {
+        !function (w, d, t) {
+          w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+          ttq.load(px.tiktokPixelId);
+          ttq.page();
+        }(window, document, 'ttq');
+      }
+      if (px.customHead) {
+        const headBox = document.getElementById('dynamicHeadPixels');
+        if (headBox) headBox.innerHTML = px.customHead;
+      }
+      if (px.customBody) {
+        const bodyBox = document.getElementById('dynamicBodyPixels');
+        if (bodyBox) bodyBox.innerHTML = px.customBody;
+      }
+    }
+
+    loadPublicData();
+  </script>
+</body>
+</html>
