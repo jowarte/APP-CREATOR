@@ -77,6 +77,31 @@
   </div>
 </header>
 
+<!-- VSL (Configuravel em /adm -> VSL & Video) -->
+<section id="vslSection" class="hidden py-14 border-t border-[var(--line)] bg-[#0a1812]">
+  <div class="max-w-4xl mx-auto px-5 text-center">
+    <span id="dynVslBadge" class="inline-block text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-[var(--neon)]/40 neon bg-[var(--neon)]/10">VSL • 5 MINUTOS</span>
+    <h2 id="dynVslTitle" class="font-display text-3xl sm:text-4xl font-black mt-4">Veja como montar sua loja em 5 minutos</h2>
+    <p id="dynVslDescription" class="mt-3 text-[var(--muted)] text-base sm:text-lg max-w-2xl mx-auto">Eu te mostrando o passo a passo, do zero, sem enrolação.</p>
+
+    <div id="vslContainer" onclick="handleVslPlay()" class="mt-8 relative aspect-video w-full max-w-3xl mx-auto rounded-2xl overflow-hidden border-2 border-[var(--neon)]/40 bg-black glow group cursor-pointer transition-all duration-300">
+      <div id="vslPhoneNotch" class="hidden absolute top-2.5 inset-x-0 mx-auto w-20 h-3 bg-black/80 rounded-full z-30 pointer-events-none"></div>
+      <div id="vslPosterWrapper" class="absolute inset-0 w-full h-full bg-black">
+        <img id="dynVslPoster" src="/images/miniapp_hero_criando.jpg" class="h-full w-full object-cover bg-black opacity-90 group-hover:scale-105 transition duration-500">
+      </div>
+      <div id="vslPlayOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/45 group-hover:bg-black/30 transition z-20">
+        <div class="grid h-20 w-20 place-items-center rounded-full bg-[var(--neon)] text-[#04120a] shadow-2xl group-hover:scale-110 transition duration-300">
+          <i class="fa-solid fa-play text-3xl translate-x-1"></i>
+        </div>
+        <span id="dynVslDuration" class="mt-4 px-3 py-1 bg-black/75 rounded-full border border-white/20 text-xs font-mono font-bold text-white tracking-widest">05:00</span>
+        <span id="dynVslBtnLabel" class="mt-2 text-xs font-bold neon">Prévia • toque para reproduzir</span>
+      </div>
+      <div id="vslVideoFrame" class="hidden absolute inset-0 w-full h-full bg-black z-20"></div>
+      <div id="vslPhoneHomeBar" class="hidden absolute bottom-2.5 inset-x-0 mx-auto w-24 h-1 bg-white/30 rounded-full z-30 pointer-events-none"></div>
+    </div>
+  </div>
+</section>
+
 <!-- TENDÊNCIA / MANIFESTO -->
 <section class="py-16 border-t border-[var(--line)]">
   <div class="max-w-3xl mx-auto px-5 text-center reveal">
@@ -212,6 +237,85 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // Integracao VSL com /adm -> VSL & Video
+  (function initMiniVsl() {
+    var conf = window.__INITIAL_CONFIG__ || {};
+    var v = conf.vsl || {};
+    var hasVideo = !!(
+      (v.videoType === 'upload' && v.uploadedVideoUrl) ||
+      (v.videoType !== 'upload' && (v.youtubeId || v.youtubeUrl)) ||
+      (v.mobileDifferentVideo && (v.mobileUploadedVideoUrl || v.mobileYoutubeId || v.mobileYoutubeUrl))
+    );
+    var sec = document.getElementById('vslSection');
+    if (!sec || !hasVideo) return;
+
+    sec.classList.remove('hidden');
+    if (v.badge) document.getElementById('dynVslBadge').textContent = v.badge;
+    if (v.title) document.getElementById('dynVslTitle').textContent = v.title;
+    if (v.description) document.getElementById('dynVslDescription').textContent = v.description;
+    if (v.durationLabel) document.getElementById('dynVslDuration').textContent = v.durationLabel;
+    if (v.buttonLabel) document.getElementById('dynVslBtnLabel').textContent = v.buttonLabel;
+
+    var fit = v.videoFitting === 'contain' ? 'object-contain' : 'object-cover';
+    var pw = document.getElementById('vslPosterWrapper');
+    if (pw) {
+      if (v.posterImage) {
+        pw.innerHTML = '<img id="dynVslPoster" src="' + v.posterImage + '" class="h-full w-full ' + fit + ' bg-black opacity-90 group-hover:scale-105 transition duration-500">';
+      } else if (v.videoType === 'upload' && v.uploadedVideoUrl) {
+        pw.innerHTML = '<video src="' + v.uploadedVideoUrl + '#t=0.001" preload="metadata" muted playsinline class="h-full w-full ' + fit + ' bg-black opacity-85 pointer-events-none"></video>';
+      }
+    }
+
+    var box = document.getElementById('vslContainer');
+    var notch = document.getElementById('vslPhoneNotch');
+    var bar = document.getElementById('vslPhoneHomeBar');
+    if (box) {
+      if (v.aspectRatio === '9:16') {
+        box.className = 'mt-8 relative aspect-[9/16] w-full max-w-[310px] sm:max-w-[340px] mx-auto rounded-[36px] overflow-hidden border-4 border-[var(--neon)]/50 bg-black glow group cursor-pointer transition-all duration-300';
+        if (notch) notch.classList.remove('hidden');
+        if (bar) bar.classList.remove('hidden');
+      } else if (v.aspectRatio === '4:5') {
+        box.className = 'mt-8 relative aspect-[4/5] w-full max-w-[380px] sm:max-w-[430px] mx-auto rounded-[28px] overflow-hidden border-2 border-[var(--neon)]/40 bg-black glow group cursor-pointer transition-all duration-300';
+      }
+    }
+  })();
+
+  function extractYtId(urlOrId) {
+    if (!urlOrId) return '';
+    var m = String(urlOrId).match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
+    return m ? m[1] : String(urlOrId).trim();
+  }
+
+  function handleVslPlay() {
+    var v = (window.__INITIAL_CONFIG__ && window.__INITIAL_CONFIG__.vsl) || {};
+    var overlay = document.getElementById('vslPlayOverlay');
+    var frame = document.getElementById('vslVideoFrame');
+    if (!frame) return;
+    if (overlay) overlay.classList.add('hidden');
+    frame.classList.remove('hidden');
+
+    var isMob = window.innerWidth <= 768;
+    var useMob = v.mobileDifferentVideo && isMob && (v.mobileUploadedVideoUrl || v.mobileYoutubeId || v.mobileYoutubeUrl);
+    var fit = v.videoFitting === 'contain' ? 'object-contain' : 'object-cover';
+    var hideProg = v.hideProgressBar !== false;
+    var ctrlAttr = hideProg ? 'controlsList="nodownload noplaybackrate nofullscreen"' : 'controlsList="nodownload"';
+    var ytParams = hideProg ? 'controls=0&disablekb=1&modestbranding=1' : 'controls=1';
+
+    if (useMob) {
+      if (v.mobileVideoType === 'upload' && v.mobileUploadedVideoUrl) {
+        frame.innerHTML = '<video src="' + v.mobileUploadedVideoUrl + '#t=0.001" controls ' + ctrlAttr + ' autoplay playsinline preload="auto" class="w-full h-full ' + fit + ' bg-black"></video>';
+      } else {
+        var mId = extractYtId(v.mobileYoutubeId || v.mobileYoutubeUrl || v.youtubeId || v.youtubeUrl);
+        frame.innerHTML = '<iframe class="w-full h-full" src="https://www.youtube.com/embed/' + mId + '?autoplay=1&rel=0&' + ytParams + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      }
+    } else if (v.videoType === 'upload' && v.uploadedVideoUrl) {
+      frame.innerHTML = '<video src="' + v.uploadedVideoUrl + '#t=0.001" controls ' + ctrlAttr + ' autoplay playsinline preload="auto" class="w-full h-full ' + fit + ' bg-black"></video>';
+    } else {
+      var ytId = extractYtId(v.youtubeId || v.youtubeUrl);
+      frame.innerHTML = '<iframe class="w-full h-full" src="https://www.youtube.com/embed/' + ytId + '?autoplay=1&rel=0&' + ytParams + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    }
+  }
 </script>
 </body>
 </html>

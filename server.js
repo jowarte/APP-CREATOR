@@ -20,7 +20,41 @@ function ensureMiniAppPage() {
   try {
     const data = db.readDb();
     if (!Array.isArray(data.pages)) data.pages = [];
-    if (data.pages.some(p => p.id === 'page_miniapp')) return;
+    const defaultMiniVsl = {
+      badge: 'VSL • 5 MINUTOS',
+      title: 'Veja como montar sua loja em 5 minutos',
+      description: 'Eu te mostrando o passo a passo, do zero, sem enrolação.',
+      videoType: 'youtube',
+      youtubeUrl: '',
+      youtubeId: '',
+      uploadedVideoUrl: '',
+      customEmbedUrl: '',
+      posterImage: '/images/miniapp_hero_criando.jpg',
+      durationLabel: '05:00',
+      buttonLabel: 'Prévia • toque para reproduzir',
+      aspectRatio: '16:9',
+      videoFitting: 'cover',
+      hideProgressBar: true,
+      mobileDifferentVideo: false,
+      mobileVideoType: 'youtube',
+      mobileYoutubeUrl: '',
+      mobileYoutubeId: '',
+      mobileUploadedVideoUrl: '',
+      delayEnabled: false,
+      delayMinutes: 3,
+      delaySeconds: 0,
+      delayTrigger: 'load',
+      delayRememberVisitor: true
+    };
+    const existing = data.pages.find(p => p.id === 'page_miniapp');
+    if (existing) {
+      if (!existing.vsl) {
+        existing.vsl = defaultMiniVsl;
+        db.writeDb(data);
+        console.log('[db] Config VSL padrao adicionada na pagina Mini App.');
+      }
+      return;
+    }
     data.pages.forEach(p => { p.isHome = false; });
     data.pages.push({
       id: 'page_miniapp',
@@ -32,6 +66,7 @@ function ensureMiniAppPage() {
       views: 0,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
+      vsl: defaultMiniVsl,
       pixels: { facebookPixelId: '', googleAnalyticsId: '', tiktokPixelId: '', salesCheckoutEvent: 'InitiateCheckout', customHead: '', customBody: '' }
     });
     db.writeDb(data);
@@ -93,8 +128,12 @@ function serveSalesPage(req, res, slug = 'home') {
     };
 
     if (targetPage && targetPage.template === 'miniapp') {
+      let miniHtml = fs.readFileSync(path.join(__dirname, 'views', 'sales-miniapp.html'), 'utf8');
+      const miniInjection = `<script id="sales-page-ssr-config">window.__INITIAL_CONFIG__ = ${JSON.stringify(publicConfig)};</script>\n`;
+      miniHtml = miniHtml.replace(/<head>/i, '<head>\n' + miniInjection);
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-      return res.sendFile(path.join(__dirname, 'views', 'sales-miniapp.html'));
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.send(miniHtml);
     }
 
     const isReconexaoPage = !!(targetPage && (targetPage.template === 'reconexao' || targetPage.slug === 'reconexao' || targetPage.id === 'page_reconexao'));
