@@ -30,9 +30,53 @@
     details[open] .chev { transform:rotate(180deg); }
     .reveal { opacity:0; transform:translateY(24px); transition:.7s; }
     .reveal.in { opacity:1; transform:none; }
+    html.pitch-delay-active #heroSection,
+    html.pitch-delay-active #vslDelayedContent,
+    html.pitch-delay-active #dynFixedMobileCta,
+    html.pitch-delay-active #dynFooter {
+      display: none !important;
+    }
+    .vsl-no-progress::-webkit-media-controls-timeline,
+    .vsl-no-progress::-webkit-media-controls-current-time-display,
+    .vsl-no-progress::-webkit-media-controls-time-remaining-display,
+    .vsl-no-progress::-webkit-media-controls-seek-back-button,
+    .vsl-no-progress::-webkit-media-controls-seek-forward-button {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
   </style>
+  <script>
+    (function() {
+      try {
+        var conf = window.__INITIAL_CONFIG__ || {};
+        var v = conf.vsl || {};
+        var params = new URLSearchParams(window.location.search);
+        var bypass = params.get('delay') === 'off' || params.get('pitch') === 'true' || params.get('preview') === '1';
+        var isTest = params.has('test_delay') || params.has('reset') || params.has('teste');
+        var slug = (conf.pageInfo && conf.pageInfo.slug) || 'mini-app';
+        var pageKey = 'pitch_revealed_' + slug;
+        if (isTest) {
+          try { localStorage.removeItem(pageKey); document.cookie = pageKey + '=; path=/; max-age=0'; } catch(e) {}
+        }
+        var isWatched = (localStorage.getItem(pageKey) === 'true') || (document.cookie.indexOf(pageKey + '=true') !== -1);
+        var remember = v.delayRememberVisitor !== false;
+        if (v.delayEnabled && !bypass && (isTest || !remember || !isWatched)) {
+          document.documentElement.classList.add('pitch-delay-active');
+        }
+      } catch(e) {}
+    })();
+  </script>
 </head>
 <body class="overflow-x-clip">
+
+<!-- Banner de Teste de Delay (?test_delay=1) -->
+<div id="testDelayBadge" class="hidden fixed top-3 right-3 z-50 flex items-center gap-2.5 bg-[#0d1b15] border-2 border-[var(--neon)] px-3.5 py-2 rounded-2xl shadow-xl text-xs font-mono">
+  <span class="inline-block w-2.5 h-2.5 rounded-full bg-[var(--neon)] animate-pulse"></span>
+  <span class="font-sans font-bold">Delay:</span>
+  <span id="testDelayCountdown" class="neon font-bold">03:00</span>
+  <button type="button" onclick="revealDelayedContent(true)" class="ml-1.5 px-2.5 py-1 bg-[var(--neon)] text-[#04120a] font-sans font-black text-[10px] uppercase rounded-lg cursor-pointer">Liberar Agora</button>
+</div>
 
 <!-- Barra topo -->
 <div class="bg-[var(--neon)] text-[#04120a] text-center text-xs sm:text-sm font-extrabold py-2 px-3 tracking-wide">
@@ -40,7 +84,7 @@
 </div>
 
 <!-- HERO -->
-<header class="bg-grid">
+<header id="heroSection" class="bg-grid">
   <div class="max-w-6xl mx-auto px-5 pt-12 pb-16 grid lg:grid-cols-2 gap-10 items-center">
     <div class="text-center lg:text-left">
       <span class="inline-block text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-[var(--neon)]/40 neon bg-[var(--neon)]/10">Nova tendência 2027</span>
@@ -50,7 +94,7 @@
       <p class="text-lg text-[var(--muted)] mt-5 max-w-xl mx-auto lg:mx-0">
         Uma loja no link da bio com <b class="text-white">vitrine, WhatsApp e Pix</b>. Sem saber programar. Você monta hoje, vê funcionando e aprende a criar do zero depois.
       </p>
-      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+      <div id="vslTopCtaWrapper" class="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
         <a href="#oferta" data-cta class="btn pulse text-lg">QUERO MONTAR MEU APP <i class="fa-solid fa-arrow-right"></i></a>
       </div>
       <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 justify-center lg:justify-start text-sm text-[var(--muted)]">
@@ -101,6 +145,9 @@
     </div>
   </div>
 </section>
+
+<!-- CONTEUDO LIBERADO APOS DELAY DA VSL -->
+<div id="vslDelayedContent" class="transition-opacity duration-700">
 
 <!-- TENDÊNCIA / MANIFESTO -->
 <section class="py-16 border-t border-[var(--line)]">
@@ -215,12 +262,14 @@
   </div>
 </section>
 
-<footer class="py-8 text-center text-xs text-[var(--muted)] px-5 pb-28 sm:pb-8">
+</div><!-- /vslDelayedContent -->
+
+<footer id="dynFooter" class="py-8 text-center text-xs text-[var(--muted)] px-5 pb-28 sm:pb-8">
   © 2026 • Os resultados dependem da sua aplicação e dedicação. Este produto não garante ganhos.
 </footer>
 
 <!-- CTA fixo mobile -->
-<div class="fixed bottom-0 inset-x-0 z-40 sm:hidden p-3 bg-[var(--bg)]/95 backdrop-blur border-t border-[var(--line)]">
+<div id="dynFixedMobileCta" class="fixed bottom-0 inset-x-0 z-40 sm:hidden p-3 bg-[var(--bg)]/95 backdrop-blur border-t border-[var(--line)]">
   <a href="#oferta" data-cta class="btn w-full !py-3.5">QUERO MONTAR MEU APP • R$ 19,90</a>
 </div>
 
@@ -240,9 +289,118 @@
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
   // Integracao VSL com /adm -> VSL & Video
+  var _delayTimerId = null;
+  var _pitchDelayTriggered = false;
+  var _testCountdownInterval = null;
+
+  function revealDelayedContent(animate) {
+    if (_delayTimerId) { clearTimeout(_delayTimerId); _delayTimerId = null; }
+    if (_testCountdownInterval) { clearInterval(_testCountdownInterval); _testCountdownInterval = null; }
+    var testBadge = document.getElementById('testDelayBadge');
+    if (testBadge) testBadge.classList.add('hidden');
+    document.documentElement.classList.remove('pitch-delay-active');
+
+    var delayed = document.getElementById('vslDelayedContent');
+    var mobileCta = document.getElementById('dynFixedMobileCta');
+    var footerEl = document.getElementById('dynFooter');
+    if (delayed) {
+      delayed.style.display = 'block';
+      if (animate) {
+        delayed.classList.add('opacity-0');
+        setTimeout(function() { delayed.classList.remove('opacity-0'); delayed.classList.add('opacity-100'); }, 50);
+      } else {
+        delayed.classList.remove('opacity-0');
+      }
+    }
+    if (mobileCta) mobileCta.style.display = '';
+    if (footerEl) footerEl.style.display = '';
+
+    try {
+      var conf = window.__INITIAL_CONFIG__ || {};
+      var slug = (conf.pageInfo && conf.pageInfo.slug) || 'mini-app';
+      var pageKey = 'pitch_revealed_' + slug;
+      if (conf.vsl && conf.vsl.delayRememberVisitor !== false) {
+        localStorage.setItem(pageKey, 'true');
+        document.cookie = pageKey + '=true; path=/; max-age=2592000';
+      }
+    } catch(e) {}
+  }
+
+  function initPitchDelay() {
+    var conf = window.__INITIAL_CONFIG__ || {};
+    var v = conf.vsl || {};
+    var delayed = document.getElementById('vslDelayedContent');
+    if (!delayed) return;
+
+    var params = new URLSearchParams(window.location.search);
+    var isTest = params.has('test_delay') || params.has('reset') || params.has('teste');
+    var bypass = params.get('delay') === 'off' || params.get('pitch') === 'true' || params.get('preview') === '1';
+    var slug = (conf.pageInfo && conf.pageInfo.slug) || 'mini-app';
+    var pageKey = 'pitch_revealed_' + slug;
+
+    if (!v.delayEnabled || bypass) {
+      revealDelayedContent(false);
+      return;
+    }
+
+    var isWatched = (localStorage.getItem(pageKey) === 'true') || (document.cookie.indexOf(pageKey + '=true') !== -1);
+    var remember = v.delayRememberVisitor !== false;
+    if (!isTest && remember && isWatched) {
+      revealDelayedContent(false);
+      return;
+    }
+
+    document.documentElement.classList.add('pitch-delay-active');
+    delayed.style.display = 'none';
+
+    var min = parseInt(v.delayMinutes, 10) || 0;
+    var sec = parseInt(v.delaySeconds, 10) || 0;
+    var remaining = (min * 60) + sec;
+    var delayMs = remaining * 1000;
+    if (delayMs <= 0) { revealDelayedContent(false); return; }
+
+    if (isTest) {
+      var badge = document.getElementById('testDelayBadge');
+      var cdEl = document.getElementById('testDelayCountdown');
+      if (badge && cdEl) {
+        badge.classList.remove('hidden');
+        var fmt = function(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); };
+        cdEl.textContent = fmt(remaining);
+        _testCountdownInterval = setInterval(function() {
+          remaining--;
+          if (remaining <= 0) { clearInterval(_testCountdownInterval); revealDelayedContent(true); }
+          else { cdEl.textContent = fmt(remaining); }
+        }, 1000);
+      }
+    }
+
+    var triggerAction = function() {
+      if (_pitchDelayTriggered) return;
+      _pitchDelayTriggered = true;
+      _delayTimerId = setTimeout(function() { revealDelayedContent(true); }, delayMs);
+    };
+
+    if (v.delayTrigger === 'play') {
+      window._startPitchDelayOnPlay = triggerAction;
+    } else {
+      triggerAction();
+    }
+  }
+
   (function initMiniVsl() {
     var conf = window.__INITIAL_CONFIG__ || {};
     var v = conf.vsl || {};
+
+    // Ocultar primeiro botao do topo se configurado no /adm
+    var topCtaWrap = document.getElementById('vslTopCtaWrapper');
+    if (topCtaWrap) {
+      if (v.hideTopButton) topCtaWrap.classList.add('hidden');
+      else topCtaWrap.classList.remove('hidden');
+    }
+
+    // Inicializar Pitch Delay (ocultar pagina e deixar so a VSL)
+    initPitchDelay();
+
     var hasVideo = !!(
       (v.videoType === 'upload' && v.uploadedVideoUrl) ||
       (v.videoType !== 'upload' && (v.youtubeId || v.youtubeUrl)) ||
@@ -295,6 +453,10 @@
     if (!frame) return;
     if (overlay) overlay.classList.add('hidden');
     frame.classList.remove('hidden');
+
+    if (typeof window._startPitchDelayOnPlay === 'function') {
+      window._startPitchDelayOnPlay();
+    }
 
     var isMob = window.innerWidth <= 768;
     var useMob = v.mobileDifferentVideo && isMob && (v.mobileUploadedVideoUrl || v.mobileYoutubeId || v.mobileYoutubeUrl);
