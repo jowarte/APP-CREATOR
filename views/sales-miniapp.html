@@ -452,9 +452,13 @@
       (v.mobileDifferentVideo && (v.mobileUploadedVideoUrl || v.mobileYoutubeId || v.mobileYoutubeUrl))
     );
     var sec = document.getElementById('vslSection');
-    if (!sec || !hasVideo) return;
-
+    if (!sec) return;
     sec.classList.remove('hidden');
+    if (!hasVideo) {
+      var lbl = document.getElementById('dynVslBtnLabel');
+      if (lbl) lbl.textContent = 'Configure o vídeo em /adm → VSL & Vídeo';
+      return;
+    }
     if (v.badge) document.getElementById('dynVslBadge').textContent = v.badge;
     if (v.title) document.getElementById('dynVslTitle').textContent = v.title;
     if (v.description) document.getElementById('dynVslDescription').textContent = v.description;
