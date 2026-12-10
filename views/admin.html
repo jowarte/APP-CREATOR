@@ -910,6 +910,70 @@
             <input type="text" id="vslDescription" value="Mostro o painel, como colocar sua marca, como criar oferta com IA e como lucrar com recorrência." class="w-full px-4 py-2.5 bg-black/40 border border-white/10 rounded-xl text-white text-sm focus:border-[#35e6ff]">
           </div>
 
+          <!-- Texto Expansível Abaixo da VSL (Rich Text Editor) -->
+          <div class="p-5 bg-black/40 rounded-xl border border-white/10 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-align-left text-[#2dff8a]"></i> Texto Expansível Abaixo da VSL
+                </h4>
+                <p class="text-xs text-gray-400">Mostra um botão abaixo do vídeo para o visitante clicar e abrir o texto da VSL com seus destaques.</p>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none shrink-0 bg-white/5 px-3 py-2 rounded-xl border border-white/10">
+                <input type="checkbox" id="vslTextEnabled" class="w-4 h-4 accent-[#2dff8a]">
+                <span class="text-xs font-bold text-white">Ativar botão de texto</span>
+              </label>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Texto do Botão (Ex: Ler texto completo da VSL)</label>
+              <input type="text" id="vslTextButtonLabel" value="Ler texto completo da VSL" class="w-full px-4 py-2.5 bg-black/50 border border-white/10 rounded-xl text-white text-sm focus:border-[#2dff8a]">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Editor de Texto (selecione uma frase e clique nas opções abaixo para formatar)</label>
+              <!-- Toolbar -->
+              <div class="flex flex-wrap items-center gap-1.5 p-2 bg-[#07110d] border border-white/10 border-b-0 rounded-t-xl">
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('bold')" title="Negrito" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white text-xs font-black">B</button>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('italic')" title="Itálico" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white text-xs italic font-serif">I</button>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('underline')" title="Sublinhado" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white text-xs underline">U</button>
+                <span class="w-px h-5 bg-white/10 mx-1"></span>
+
+                <select onchange="if(this.value){ applyVslFontSize(this.value); this.value=''; }" class="px-2 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white text-xs cursor-pointer">
+                  <option value="" class="bg-[#0d1b15]">Tamanho da letra...</option>
+                  <option value="14px" class="bg-[#0d1b15]">Pequena (14px)</option>
+                  <option value="16px" class="bg-[#0d1b15]">Normal (16px)</option>
+                  <option value="19px" class="bg-[#0d1b15]">Média (19px)</option>
+                  <option value="23px" class="bg-[#0d1b15]">Grande (23px)</option>
+                  <option value="28px" class="bg-[#0d1b15]">Destaque (28px)</option>
+                </select>
+                <span class="w-px h-5 bg-white/10 mx-1"></span>
+
+                <span class="text-[10px] text-gray-400 font-bold uppercase mr-0.5">Cor:</span>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('foreColor', '#2dff8a')" title="Verde Neon" class="w-5 h-5 rounded-full bg-[#2dff8a] border border-white/30"></button>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('foreColor', '#ffffff')" title="Branco" class="w-5 h-5 rounded-full bg-white border border-white/30"></button>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('foreColor', '#facc15')" title="Amarelo" class="w-5 h-5 rounded-full bg-yellow-400 border border-white/30"></button>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('foreColor', '#ff6b6b')" title="Vermelho / Coral" class="w-5 h-5 rounded-full bg-[#ff6b6b] border border-white/30"></button>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('foreColor', '#35e6ff')" title="Azul Ciano" class="w-5 h-5 rounded-full bg-[#35e6ff] border border-white/30"></button>
+                <input type="color" id="vslCustomForeColor" value="#2dff8a" onchange="execVslRich('foreColor', this.value)" title="Escolher qualquer cor de texto" class="w-6 h-6 rounded bg-transparent border-0 cursor-pointer">
+                <span class="w-px h-5 bg-white/10 mx-1"></span>
+
+                <span class="text-[10px] text-gray-400 font-bold uppercase mr-0.5">Grifar:</span>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('hiliteColor', '#2dff8a33')" title="Grifar Verde" class="px-2 py-1 rounded bg-[#2dff8a]/25 text-[#2dff8a] text-[10px] font-bold">Verde</button>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('hiliteColor', '#facc1533')" title="Grifar Amarelo" class="px-2 py-1 rounded bg-yellow-400/25 text-yellow-300 text-[10px] font-bold">Amarelo</button>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('hiliteColor', 'transparent')" title="Tirar grifado" class="px-2 py-1 rounded bg-white/5 hover:bg-white/15 text-gray-300 text-[10px]">Sem fundo</button>
+                <span class="w-px h-5 bg-white/10 mx-1"></span>
+
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('justifyLeft')" title="Alinhar à esquerda" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white text-xs"><i class="fa-solid fa-align-left"></i></button>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('justifyCenter')" title="Centralizar" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white text-xs"><i class="fa-solid fa-align-center"></i></button>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('insertUnorderedList')" title="Lista" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white text-xs"><i class="fa-solid fa-list-ul"></i></button>
+                <button type="button" onmousedown="event.preventDefault(); execVslRich('removeFormat')" title="Limpar formatação" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-red-500/20 text-gray-300 hover:text-red-300 text-xs"><i class="fa-solid fa-eraser"></i></button>
+              </div>
+              <!-- Editable Content Area -->
+              <div id="vslRichEditor" contenteditable="true" class="min-h-[220px] max-h-[420px] overflow-y-auto p-4 bg-[#07110d] border border-white/10 rounded-b-xl text-white text-base leading-relaxed focus:outline-none focus:border-[#2dff8a]" placeholder="Cole ou digite aqui o texto da sua VSL..."></div>
+            </div>
+          </div>
+
           <!-- Video Live Preview -->
           <div class="p-5 bg-black/60 rounded-xl border border-white/10 space-y-3">
             <div class="flex items-center justify-between">
@@ -3020,6 +3084,9 @@
         document.getElementById('vslTitle').value = v.title || '';
         document.getElementById('vslDurationLabel').value = v.durationLabel || '';
         document.getElementById('vslDescription').value = v.description || '';
+        if (document.getElementById('vslTextEnabled')) document.getElementById('vslTextEnabled').checked = !!v.vslTextEnabled;
+        if (document.getElementById('vslTextButtonLabel')) document.getElementById('vslTextButtonLabel').value = v.vslTextButtonLabel || 'Ler texto completo da VSL';
+        if (document.getElementById('vslRichEditor')) document.getElementById('vslRichEditor').innerHTML = v.vslTextHtml || '';
 
         // Mobile & Proporção
         const aspect = v.aspectRatio || '16:9';
@@ -3917,6 +3984,26 @@
       }
     }
 
+function execVslRich(cmd, val) {
+  const ed = document.getElementById('vslRichEditor');
+  if (ed) ed.focus();
+  document.execCommand('styleWithCSS', false, true);
+  document.execCommand(cmd, false, val || null);
+}
+
+function applyVslFontSize(px) {
+  const ed = document.getElementById('vslRichEditor');
+  if (!ed) return;
+  ed.focus();
+  document.execCommand('fontSize', false, '7');
+  ed.querySelectorAll('font[size="7"]').forEach(el => {
+    const span = document.createElement('span');
+    span.style.fontSize = px;
+    span.innerHTML = el.innerHTML;
+    el.parentNode.replaceChild(span, el);
+  });
+}
+
 async function saveVslConfig() {
       const isUpload = document.getElementById('vslTypeUpload').checked;
       const aspectRadio = document.querySelector('input[name="vslAspectRatio"]:checked');
@@ -3935,6 +4022,9 @@ async function saveVslConfig() {
         title: document.getElementById('vslTitle').value,
         durationLabel: document.getElementById('vslDurationLabel').value,
         description: document.getElementById('vslDescription').value,
+        vslTextEnabled: !!(document.getElementById('vslTextEnabled') && document.getElementById('vslTextEnabled').checked),
+        vslTextButtonLabel: (document.getElementById('vslTextButtonLabel') ? document.getElementById('vslTextButtonLabel').value.trim() : '') || 'Ler texto completo da VSL',
+        vslTextHtml: (document.getElementById('vslRichEditor') ? document.getElementById('vslRichEditor').innerHTML : ''),
         
         // Mobile / Formato & Enquadramento
         aspectRatio: aspectRadio ? aspectRadio.value : '16:9',

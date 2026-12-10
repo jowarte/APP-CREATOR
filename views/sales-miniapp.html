@@ -143,6 +143,16 @@
       <div id="vslVideoFrame" class="hidden absolute inset-0 w-full h-full bg-black z-20"></div>
       <div id="vslPhoneHomeBar" class="hidden absolute bottom-2.5 inset-x-0 mx-auto w-24 h-1 bg-white/30 rounded-full z-30 pointer-events-none"></div>
     </div>
+
+    <!-- Botão e Texto Expansível da VSL -->
+    <div id="vslTextToggleWrap" class="hidden mt-6 max-w-3xl mx-auto">
+      <button type="button" onclick="toggleVslExpandText()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-[var(--neon)]/40 text-sm font-bold text-white transition cursor-pointer">
+        <i class="fa-solid fa-file-lines neon"></i>
+        <span id="vslTextBtnSpan">Ler texto completo da VSL</span>
+        <i id="vslTextChevron" class="fa-solid fa-chevron-down text-xs neon transition-transform duration-300"></i>
+      </button>
+      <div id="vslExpandableText" class="hidden mt-4 card p-6 sm:p-8 text-left text-base leading-relaxed space-y-3 border-[var(--neon)]/30"></div>
+    </div>
   </div>
 </section>
 
@@ -449,6 +459,16 @@
     if (v.durationLabel) document.getElementById('dynVslDuration').textContent = v.durationLabel;
     if (v.buttonLabel) document.getElementById('dynVslBtnLabel').textContent = v.buttonLabel;
 
+    // Texto expansivel abaixo da VSL
+    var textWrap = document.getElementById('vslTextToggleWrap');
+    var textBox = document.getElementById('vslExpandableText');
+    var textBtnSpan = document.getElementById('vslTextBtnSpan');
+    if (textWrap && textBox && v.vslTextEnabled && v.vslTextHtml && v.vslTextHtml.replace(/<[^>]*>/g, '').trim()) {
+      textBox.innerHTML = v.vslTextHtml;
+      if (textBtnSpan && v.vslTextButtonLabel) textBtnSpan.textContent = v.vslTextButtonLabel;
+      textWrap.classList.remove('hidden');
+    }
+
     var fit = v.videoFitting === 'contain' ? 'object-contain' : 'object-cover';
     var pw = document.getElementById('vslPosterWrapper');
     if (pw) {
@@ -472,6 +492,15 @@
       }
     }
   })();
+
+  function toggleVslExpandText() {
+    var box = document.getElementById('vslExpandableText');
+    var chev = document.getElementById('vslTextChevron');
+    if (!box) return;
+    var opening = box.classList.contains('hidden');
+    box.classList.toggle('hidden');
+    if (chev) chev.style.transform = opening ? 'rotate(180deg)' : 'rotate(0deg)';
+  }
 
   function extractYtId(urlOrId) {
     if (!urlOrId) return '';
